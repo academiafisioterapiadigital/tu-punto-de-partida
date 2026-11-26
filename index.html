@@ -167,8 +167,8 @@ textarea:focus,input:focus{outline:2px solid var(--aqua);outline-offset:1px;bord
     <div class="login-left">
       <div class="eyebrow">Formulario de entrada</div>
       <h1 class="display">Tu punto <span class="grad" style="font-style:italic">de partida</span></h1>
-      <p class="sub">La foto de dónde está tu negocio <span class="mark">hoy</span></p>
-      <p>Nos sirve para <b style="color:var(--ink)">conocerte</b> y es la base con la que <b style="color:var(--ink)">Claude</b> va a trabajar contigo durante todo el programa. No hay respuestas buenas ni malas: <span style="color:var(--aquaInk);font-weight:600">queremos tu realidad, no la ideal.</span></p>
+      <p class="sub">La foto de dónde está tu trabajo <span class="mark">hoy</span></p>
+      <p>Nos sirve para <b style="color:var(--ink)">conocerte</b> y es la base con la que <b style="color:var(--ink)">Claude</b> va a trabajar contigo durante todo el programa. Vale igual si empiezas de cero que si ya tienes pacientes online: <span style="color:var(--aquaInk);font-weight:600">queremos tu realidad, no la ideal.</span> Y si algo todavía no existe, cuéntanos la idea.</p>
       <p style="font-style:italic;font-size:16px">¿No sabes una cifra exacta? Pon <b style="color:var(--ink);font-style:normal">"aprox."</b> o marca <b style="color:var(--ink);font-style:normal">"no lo sé"</b>: un dato aproximado vale más que un hueco.</p>
       <div class="duo">
         <div><b style="color:var(--aquaInk)">Para el equipo</b>Conocemos tu punto de partida y medimos tu avance contra él.</div>
@@ -269,49 +269,62 @@ const DEMO=new URLSearchParams(location.search).has('demo');
    tipos: texto (área con dictado) · corta (línea) · url · numeros (bloque de métricas) · escalas · material */
 const NUMS=[
   {id:'pacientes_activos',label:'Pacientes online activos ahora',unit:''},
-  {id:'ventas_ultimo_mes',label:'Ventas el último mes',unit:''},
-  {id:'ventas_media_3m',label:'Ventas de media, últimos 3 meses',unit:'/mes'},
+  {id:'ventas_ultimo_mes',label:'Ventas online el último mes',unit:''},
+  {id:'ventas_media_3m',label:'Ventas online de media, últimos 3 meses',unit:'/mes'},
   {id:'facturacion_media_3m',label:'Facturación media online, últimos 3 meses',unit:'€/mes'},
   {id:'llamadas_mes',label:'Llamadas de venta al mes',unit:''},
   {id:'cierres_mes',label:'De esas llamadas, cuántas cierras',unit:''},
   {id:'horas_semana',label:'Horas a la semana para el online',unit:'h'}
 ];
+const CONSULTA=[
+  {id:'consulta_pacientes_mes',label:'Pacientes que ves al mes en consulta',unit:''},
+  {id:'consulta_precio_sesion',label:'Precio de tu sesión',unit:'€'},
+  {id:'consulta_horas_semana',label:'Horas a la semana en consulta',unit:'h'}
+];
 const ESCALAS=[
   {id:'escala_claridad',label:'Claridad sobre qué hacer cada semana',lo:'Ninguna',hi:'Total'},
-  {id:'escala_confianza',label:'Confianza cuando vendes',lo:'Me cuesta mucho',hi:'Me siento segura/o'},
-  {id:'escala_control',label:'Control de tus números (sabes cuánto vendes y de dónde viene)',lo:'No sé de dónde viene nada',hi:'Lo tengo todo medido'}
+  {id:'escala_confianza',label:{on:'Confianza cuando vendes',em:'Confianza cuando hablas de tu precio con un paciente'},lo:'Me cuesta mucho',hi:'Me siento segura/o'},
+  {id:'escala_control',label:'Control de tus números (sabes cuánto ganas y de dónde viene)',lo:'No sé de dónde viene nada',hi:'Lo tengo todo medido'}
+];
+const CAMINOS=[
+  {id:'online_regular',t:'Sí, de forma regular'},
+  {id:'online_sueltos',t:'Algunos, pero sueltos'},
+  {id:'empiezo',t:'Todavía no'}
 ];
 const MATERIAL=[
-  {id:'m1',t:'Conversaciones con pacientes o interesados',d:'CRM, WhatsApp, mensajes directos o tu setter automático'},
+  {id:'m1',t:'Conversaciones con pacientes o interesados',d:'WhatsApp, mensajes directos, CRM o setter automático'},
   {id:'m2',t:'Llamadas de venta grabadas o transcritas',d:''},
-  {id:'m3',t:'Formularios que rellenan tus pacientes',d:''},
+  {id:'m3',t:'Formularios o anamnesis que rellenan tus pacientes',d:''},
   {id:'m4',t:'Hojas de números o de seguimiento',d:''},
-  {id:'m5',t:'Documentos de avatar, oferta o guion de venta',d:''},
+  {id:'m5',t:'Documentos de avatar, oferta o guion',d:''},
   {id:'m6',t:'Recursos y lead magnets',d:''},
   {id:'m7',t:'Contrato o condiciones del servicio',d:''},
-  {id:'m8',t:'Testimonios',d:''},
+  {id:'m8',t:'Testimonios o mensajes de pacientes contentos',d:''},
   {id:'m9',t:'Muestras de cómo comunicas, escritas o grabadas por ti sin IA',d:'Posts, emails, mensajes, audios, reels o vídeos. Con esto Claude construye tu Guía de Voz: marca cuáles sientes que son "100 % tú".'}
 ];
+const PAC='Qué le pasaba, cómo llegó a ti, qué había probado antes y qué le hizo decidirse.';
 const SECCIONES=[
- {id:'1',titulo:'Tu momento hoy',hoy:true,intro:'Cómo está tu negocio online ahora mismo. Con aproximados nos basta.',preguntas:[
-  {id:'datos',tipo:'datos',campos:[{id:'0.1',t:'Tu nombre y apellidos'},{id:'0.2',t:'Nombre de tu marca o servicio'},{id:'0.3',t:'Tu Instagram (y web, si tienes)'},{id:'0.4',t:'Ciudad y país'}]},
-  {id:'1.1',tipo:'texto',texto:'Describe en una frase cómo está hoy tu negocio online',ph:'Por ejemplo: vendo, pero a rachas, y no sé muy bien de dónde vienen los pacientes.'},
-  {id:'1.2',tipo:'texto',texto:'¿Qué vendes hoy online?',help:'Servicio, duración y precio.'},
+ {id:'1',titulo:'Tu momento hoy',hoy:true,intro:'Cómo está tu trabajo ahora mismo, empieces de cero o ya tengas pacientes online. Con aproximados nos basta.',preguntas:[
+  {id:'datos',tipo:'datos',campos:[{id:'0.1',t:'Tu nombre y apellidos'},{id:'0.2',t:'Nombre de tu marca o servicio (o el que te planteas)'},{id:'0.3',t:'Tu Instagram (y web, si tienes)'},{id:'0.4',t:'Ciudad y país'}]},
+  {id:'camino',tipo:'camino'},
+  {id:'1.1',tipo:'texto',texto:{on:'Describe en una frase cómo está hoy tu trabajo y tu servicio online',em:'Describe en una frase cómo está hoy tu trabajo y dónde estás con la idea de llevarlo al online'},ph:'Por ejemplo: vendo, pero a rachas, y no sé muy bien de dónde vienen los pacientes.'},
+  {id:'1.2',tipo:'texto',texto:{on:'¿Qué vendes hoy online?',em:'¿Cómo trabajas hoy, y qué te gustaría vender online?'},help:{on:'Servicio, duración y precio.',em:'Clínica propia, por cuenta ajena, a domicilio, con deportistas…'}},
   {id:'nums',tipo:'numeros'},
-  {id:'1.7b',tipo:'corta',texto:'¿Qué días de la semana dedicas al negocio online?'},
-  {id:'1.8',tipo:'texto',texto:'¿Qué está funcionando bien ahora mismo?'},
-  {id:'1.9',tipo:'texto',texto:'¿Qué no está funcionando como esperabas?'},
-  {id:'1.10',tipo:'texto',texto:'¿Cuál es tu objetivo para los próximos 6 meses? Con cifra, y por qué esa cifra',ph:'Por ejemplo: 3.000 € al mes con mi servicio online, porque así puedo dejar dos tardes de clínica.'},
+  {id:'consulta',tipo:'consulta',solo:'em'},
+  {id:'1.3',tipo:'corta',texto:'¿Qué días de la semana dedicas, o vas a dedicar, al proyecto online?'},
+  {id:'1.4',tipo:'texto',texto:{on:'¿Qué está funcionando bien ahora mismo?',em:'¿Qué te funciona bien hoy con tus pacientes, eso que te gustaría llevar al online?'}},
+  {id:'1.5',tipo:'texto',texto:{on:'¿Qué no está funcionando como esperabas?',em:'¿Qué te ha frenado hasta ahora para empezar en online?'}},
+  {id:'1.6',tipo:'texto',texto:'¿Cuál es tu objetivo para los próximos 6 meses? Con cifra, y por qué esa cifra',ph:'Por ejemplo: 3.000 € al mes con mi servicio online, porque así puedo dejar dos tardes de clínica.'},
   {id:'esc',tipo:'escalas'}
  ]},
- {id:'2',titulo:'Tus pacientes',intro:'A quién ayudas y cómo lo viven ellos. Si nombras a alguien, solo con iniciales.',preguntas:[
-  {id:'2.1',tipo:'texto',texto:'¿A quién ayudas? Cuéntalo como se lo dirías a un amigo'},
-  {id:'2.2',tipo:'texto',texto:'¿Cuáles son los 3 problemas o lesiones más frecuentes entre tus pacientes online?'},
-  {id:'2.3a',tipo:'texto',texto:'Paciente reciente 1 (solo iniciales)',help:'Qué le pasaba, cómo llegó a ti, qué había probado antes y qué le hizo decidirse.'},
-  {id:'2.3b',tipo:'texto',texto:'Paciente reciente 2 (solo iniciales)',help:'Qué le pasaba, cómo llegó a ti, qué había probado antes y qué le hizo decidirse.'},
-  {id:'2.3c',tipo:'texto',texto:'Paciente reciente 3 (solo iniciales)',help:'Qué le pasaba, cómo llegó a ti, qué había probado antes y qué le hizo decidirse.'},
+ {id:'2',titulo:'Tus pacientes',intro:'Online o presenciales: los que tienes hoy son la mejor pista de a quién vas a ayudar. Si nombras a alguien, solo con iniciales.',preguntas:[
+  {id:'2.1',tipo:'texto',texto:{on:'¿A quién ayudas? Cuéntalo como se lo dirías a un amigo',em:'¿A quién te gustaría ayudar online? Cuéntalo como se lo dirías a un amigo'}},
+  {id:'2.2',tipo:'texto',texto:'¿Cuáles son los 3 problemas o lesiones más frecuentes entre tus pacientes (online o presenciales)?'},
+  {id:'2.3a',tipo:'texto',texto:'Paciente reciente 1 (solo iniciales, online o presencial)',help:PAC},
+  {id:'2.3b',tipo:'texto',texto:'Paciente reciente 2 (solo iniciales, online o presencial)',help:PAC},
+  {id:'2.3c',tipo:'texto',texto:'Paciente reciente 3 (solo iniciales, online o presencial)',help:PAC},
   {id:'2.4',tipo:'texto',texto:'¿Qué frases te repiten tus pacientes cuando te cuentan su problema?',help:'Lo más literal posible, con sus palabras.'},
-  {id:'2.5',tipo:'texto',texto:'¿Cuál es la objeción que más te ponen antes de contratar?'},
+  {id:'2.5',tipo:'texto',texto:{on:'¿Cuál es la objeción que más te ponen antes de contratar?',em:'¿Qué dudas o pegas te ponen tus pacientes antes de empezar contigo, o con el precio?'}},
   {id:'2.6',tipo:'texto',texto:'¿A quién no quieres atender, o con quién no te funciona?'}
  ]},
  {id:'3',titulo:'Tú y tu marca',intro:'Por qué tú. Lo que te hace distinto de otro fisio del mismo nicho.',preguntas:[
@@ -321,29 +334,30 @@ const SECCIONES=[
   {id:'3.4',tipo:'texto',texto:'¿Qué pruebas tienes?',help:'Años, formación, casos, testimonios.'},
   {id:'3.5',tipo:'texto',texto:'¿Hay alguna historia tuya que conecte con tus pacientes?'}
  ]},
- {id:'4',titulo:'Tu servicio',intro:'Qué entregas y cómo lo cuentas.',preguntas:[
-  {id:'4.1',tipo:'texto',texto:'¿Qué incluye tu servicio y en qué fases va?'},
-  {id:'4.2',tipo:'texto',texto:'¿Por qué canales atiendes a tus pacientes, y cuándo estás disponible?'},
-  {id:'4.3',tipo:'texto',texto:'¿Ofreces garantía? ¿Cuál?'},
-  {id:'4.4',tipo:'texto',texto:'¿Cómo calculaste tu precio?'},
-  {id:'4.5',tipo:'texto',texto:'¿Cómo presentas tu servicio en la llamada? Resúmelo en pocas líneas'}
+ {id:'4',titulo:'Tu servicio',intro:{on:'Qué entregas y cómo lo cuentas.',em:'Todavía no lo tienes, y no pasa nada: cuéntanos la idea que tienes.'},preguntas:[
+  {id:'4.1',tipo:'texto',texto:{on:'¿Qué incluye tu servicio y en qué fases va?',em:'¿Cómo te imaginas tu servicio online? Qué incluiría y cómo sería el proceso con un paciente'}},
+  {id:'4.2',tipo:'texto',texto:{on:'¿Por qué canales atiendes a tus pacientes, y cuándo estás disponible?',em:'¿Cuánto tiempo a la semana podrías dedicarle, y por qué canales te ves atendiendo?'}},
+  {id:'4.3',tipo:'texto',texto:{on:'¿Ofreces garantía? ¿Cuál?',em:'¿Qué te daría miedo prometer a un paciente online?'}},
+  {id:'4.4',tipo:'texto',texto:{on:'¿Cómo calculaste tu precio?',em:'¿Qué precio tienes en mente para tu servicio online, y de dónde sale?'}},
+  {id:'4.5',tipo:'texto',solo:'on',texto:'¿Cómo presentas tu servicio en la llamada? Resúmelo en pocas líneas'},
+  {id:'4.5e',tipo:'texto',solo:'em',texto:'¿Cómo le explicas hoy a un paciente lo que haces y por qué funciona?'}
  ]},
- {id:'5',titulo:'Lo que ya tienes hecho',intro:'Todo lo que ya existe y se puede aprovechar.',preguntas:[
-  {id:'5.1',tipo:'texto',texto:'Recursos gratuitos o lead magnets que tienes',help:'Nombre, para qué problema y enlace de cada uno.'},
-  {id:'5.2',tipo:'texto',texto:'El contenido que mejor te ha funcionado',help:'Enlace y por qué crees que funcionó.'},
-  {id:'5.3',tipo:'texto',texto:'Automatizaciones, landings o herramientas que tienes montadas'}
+ {id:'5',titulo:'Lo que tienes o te planteas',intro:'Todo lo que ya existe, y también las ideas que tienes en la cabeza.',preguntas:[
+  {id:'5.1',tipo:'texto',texto:'Recursos gratuitos o lead magnets que tienes o que te has planteado crear',help:'De cada uno: nombre o idea, para qué problema y enlace si existe.'},
+  {id:'5.2',tipo:'texto',texto:'El contenido que mejor te ha funcionado, en redes o donde sea',help:'Enlace y por qué crees que funcionó. Si todavía no publicas, déjalo en blanco.'},
+  {id:'5.3',tipo:'texto',texto:'Herramientas que usas o tienes montadas',help:'Agenda, formularios, landings, automatizaciones, programa de ejercicios…'}
  ]},
- {id:'6',titulo:'Cómo te llegan',intro:'El camino de tus pacientes hasta que te pagan.',preguntas:[
-  {id:'6.1',tipo:'texto',texto:'Describe el camino de un paciente desde que te descubre hasta que paga'},
+ {id:'6',titulo:'Cómo te llegan',intro:'El camino de tus pacientes hasta que trabajan contigo.',preguntas:[
+  {id:'6.1',tipo:'texto',texto:{on:'Describe el camino de un paciente online desde que te descubre hasta que paga',em:'¿Cómo te llegan hoy los pacientes a consulta?'},help:{on:'',em:'Boca a boca, redes, derivaciones, clubes…'}},
   {id:'6.2',tipo:'texto',texto:'¿De dónde viene la mayoría de tus pacientes hoy?'},
-  {id:'6.3',tipo:'texto',texto:'¿En qué punto crees que se te pierden?'},
-  {id:'6.4',tipo:'texto',texto:'¿Qué has probado para captar pacientes y has dejado de hacer? ¿Por qué?'},
+  {id:'6.3',tipo:'texto',texto:{on:'¿En qué punto crees que se te pierden?',em:'¿Tienes ya gente que te sigue o confía en ti?'},help:{on:'',em:'Redes, lista de pacientes, alianzas con entrenadores u otros profesionales…'}},
+  {id:'6.4',tipo:'texto',texto:'¿Qué has probado para conseguir pacientes y has dejado de hacer? ¿Por qué?'},
   {id:'6.5',tipo:'texto',texto:'¿Inviertes en publicidad? ¿Cuánto al mes y para qué?'}
  ]},
- {id:'7',titulo:'Tu material',intro:'Para nosotros y para Claude vale más lo que ya existe que lo que nos cuentes. Marca lo que tengas y dinos dónde está.',preguntas:[
+ {id:'7',titulo:'Tu material',intro:{on:'Para nosotros y para Claude vale más lo que ya existe que lo que nos cuentes. Marca lo que tengas y dinos dónde está.',em:'Marca lo que tengas y dinos dónde está. Si empiezas, lo normal es tener poco: no pasa nada.'},preguntas:[
   {id:'mat',tipo:'material'},
   {id:'drive',tipo:'url',texto:'Enlace a tu carpeta de Drive con el material',help:'Crea una carpeta, sube ahí lo que tengas y compártela con academiafisioterapiadigital@gmail.com. Si incluye datos de pacientes, déjalos solo con iniciales.'},
-  {id:'7.1',tipo:'texto',texto:'¿Tienes algo más, de cualquier herramienta o aplicación, que nos ayude a conocer tu negocio?'}
+  {id:'7.1',tipo:'texto',texto:'¿Tienes algo más, de cualquier herramienta o aplicación, que nos ayude a conocerte?'}
  ]},
  {id:'8',titulo:'Tu entrada',intro:'Lo último: qué esperas de esta etapa.',preguntas:[
   {id:'8.1',tipo:'texto',texto:'¿Qué esperas conseguir con nosotros?'},
@@ -352,6 +366,9 @@ const SECCIONES=[
   {id:'8.4',tipo:'texto',texto:'¿Algo que debamos saber y no te hayamos preguntado?'}
  ]}
 ];
+const P=()=>cols.camino==='empiezo'?'em':'on';
+const T=x=>x&&typeof x==='object'?x[P()]:x;
+const visible=q=>!q.solo||q.solo===P();
 
 /* === Estado === */
 const db=DEMO?null:supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}});
@@ -370,12 +387,14 @@ function contestada(q){
   if(q.tipo==='escalas')return ESCALAS.some(e=>cols[e.id]);
   if(q.tipo==='material')return MATERIAL.some(m=>resp[m.id+'_tiene']);
   if(q.tipo==='url')return !!(cols.drive_url&&cols.drive_url.trim());
+  if(q.tipo==='camino')return !!cols.camino;
+  if(q.tipo==='consulta')return CONSULTA.some(n=>cols[n.id]!=null);
   if(q.tipo==='datos')return q.campos.some(c=>resp[c.id]&&String(resp[c.id]).trim());
   return !!(resp[q.id]&&String(resp[q.id]).trim());
 }
-const TODAS=SECCIONES.flatMap(s=>s.preguntas);
-function pct(){return Math.round(100*TODAS.filter(contestada).length/TODAS.length)}
-function secOk(s){return s.preguntas.filter(contestada).length>=Math.ceil(s.preguntas.length/2)}
+const todas=()=>SECCIONES.flatMap(s=>s.preguntas.filter(visible));
+function pct(){return Math.round(100*todas().filter(contestada).length/todas().length)}
+function secOk(s){const v=s.preguntas.filter(visible);return v.filter(contestada).length>=Math.ceil(v.length/2)}
 function renderProg(){
   const p=pct();$('prog-pct').textContent=p+' % completado';$('prog-fill').style.width=p+'%';
   $('prog-sec').textContent='Sección '+(cur+1)+' de '+SECCIONES.length;
@@ -386,18 +405,21 @@ function renderProg(){
 const MIC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>';
 function qHtml(q){
   const dis=locked()?'disabled':'';
-  if(q.tipo==='numeros')return `<div class="nums"><div class="nums-head"><div><h3>Tus números de hoy</h3><p>Los volveremos a mirar al terminar el programa, para ver juntos cuánto has avanzado. Si no lo sabes, marca "No lo sé".</p></div><span class="tag">Foto de entrada</span></div>
+  if(!visible(q))return '';
+  if(q.tipo==='camino')return `<div class="q" style="border:2px solid ${cols.camino?'var(--line)':'var(--aqua)'}"><div class="ql">¿Ya tienes pacientes online?</div><div class="help">Así adaptamos las preguntas a tu momento. Vale igual empieces de cero o ya tengas pacientes.</div><div style="display:flex;flex-direction:column;gap:10px" role="radiogroup" aria-label="¿Ya tienes pacientes online?">${CAMINOS.map(c=>`<button type="button" role="radio" aria-checked="${cols.camino===c.id}" class="opt ${cols.camino===c.id?'on':''}" data-camino="${c.id}" ${dis}><i></i><span><b>${c.t}</b></span></button>`).join('')}</div></div>`;
+  if(q.tipo==='consulta')return `<div class="q"><div class="ql">Tu consulta de hoy</div><div class="help">Para entender de dónde partes. No entra en la comparación del final.</div><div class="grid2">${CONSULTA.map(n=>`<div class="mini"><label for="n-${n.id}">${esc(n.label)}${n.unit?' ('+n.unit+')':''}</label><input type="text" inputmode="decimal" id="n-${n.id}" value="${cols[n.id]??''}" data-num="${n.id}" ${dis}></div>`).join('')}</div></div>`;
+  if(q.tipo==='numeros')return `<div class="nums"><div class="nums-head"><div><h3>Tus números de hoy</h3><p>${P()==='em'?'Si todavía no tienes pacientes online, pon 0. Al terminar el programa veremos juntos cuánto ha cambiado.':'Los volveremos a mirar al terminar el programa, para ver juntos cuánto has avanzado. Si no lo sabes, marca "No lo sé".'}</p></div><span class="tag">Foto de entrada</span></div>
     <div class="num-grid">${NUMS.map(n=>{const nl=!!resp['nolose_'+n.id];return `<div class="num ${nl?'dis':''}"><label for="n-${n.id}">${esc(n.label)}</label><div class="val"><input id="n-${n.id}" inputmode="decimal" placeholder="0" value="${cols[n.id]??''}" data-num="${n.id}" ${nl||locked()?'disabled':''}><span class="unit">${n.unit}</span></div><button type="button" class="nls ${nl?'on':''}" data-nolose="${n.id}" ${dis}>No lo sé</button></div>`}).join('')}</div></div>`;
   if(q.tipo==='escalas')return `<div class="q"><div class="ql">Del 1 al 10, ¿cómo te sientes hoy con…?</div><div class="help">Sin pensarlo mucho: el primer número que te salga.</div>
-    ${ESCALAS.map(e=>`<div class="sc" role="radiogroup" aria-label="${esc(e.label)}"><div style="font-size:15px;font-weight:500;margin:6px 0 10px">${esc(e.label)}</div><div class="scale">${[1,2,3,4,5,6,7,8,9,10].map(n=>{const v=cols[e.id];return `<button type="button" role="radio" aria-checked="${v===n}" class="${v===n?'sel':(v&&v>n?'in':'')}" data-scale="${e.id}" data-v="${n}" ${dis}>${n}</button>`}).join('')}</div><div class="scale-ends" style="margin-top:6px"><span>${esc(e.lo)}</span><span>${esc(e.hi)}</span></div></div>`).join('')}</div>`;
+    ${ESCALAS.map(e=>`<div class="sc" role="radiogroup" aria-label="${esc(T(e.label))}"><div style="font-size:15px;font-weight:500;margin:6px 0 10px">${esc(T(e.label))}</div><div class="scale">${[1,2,3,4,5,6,7,8,9,10].map(n=>{const v=cols[e.id];return `<button type="button" role="radio" aria-checked="${v===n}" class="${v===n?'sel':(v&&v>n?'in':'')}" data-scale="${e.id}" data-v="${n}" ${dis}>${n}</button>`}).join('')}</div><div class="scale-ends" style="margin-top:6px"><span>${esc(e.lo)}</span><span>${esc(e.hi)}</span></div></div>`).join('')}</div>`;
   if(q.tipo==='material')return `<div class="q"><div class="ql">¿Qué material tienes?</div><div class="help">De cada tipo: si lo tienes, en qué herramienta o formato está y cómo nos lo puedes pasar (exportación, capturas, grabación de pantalla).</div><div class="mat">
     ${MATERIAL.map(m=>{const t=resp[m.id+'_tiene'];return `<div class="mat-item"><div class="row"><div><b>${esc(m.t)}</b>${m.d?`<small>${esc(m.d)}</small>`:''}</div><div class="toggle" role="radiogroup" aria-label="${esc(m.t)}"><button type="button" role="radio" aria-checked="${t==='si'}" class="${t==='si'?'on':''}" data-mat="${m.id}" data-v="si" ${dis}>Lo tengo</button><button type="button" role="radio" aria-checked="${t==='no'}" class="${t==='no'?'on':''}" data-mat="${m.id}" data-v="no" ${dis}>No tengo</button></div></div>
       ${t==='si'?`<input type="text" aria-label="Dónde lo tienes y cómo nos lo pasas: ${esc(m.t)}" placeholder="¿Dónde lo tienes y cómo nos lo pasas?" value="${esc(resp[m.id+'_donde']||'')}" data-resp="${m.id}_donde" ${dis}>`:''}</div>`}).join('')}</div></div>`;
   if(q.tipo==='url')return `<div class="q"><label for="f-drive">${esc(q.texto)}</label>${q.help?`<div class="help">${esc(q.help)}</div>`:''}<input type="url" id="f-drive" placeholder="https://drive.google.com/…" value="${esc(cols.drive_url||'')}" data-col="drive_url" ${dis}></div>`;
   if(q.tipo==='datos')return `<div class="q"><div class="ql">Sobre ti</div><div class="grid2">${q.campos.map(c=>`<div class="mini"><label for="f-${c.id}">${esc(c.t)}</label><input type="text" id="f-${c.id}" value="${esc(resp[c.id]||'')}" data-resp="${c.id}" ${dis}></div>`).join('')}</div></div>`;
-  if(q.tipo==='corta')return `<div class="q"><label for="f-${q.id}">${esc(q.texto)}</label><input type="text" id="f-${q.id}" value="${esc(resp[q.id]||'')}" data-resp="${q.id}" ${dis}></div>`;
+  if(q.tipo==='corta')return `<div class="q"><label for="f-${q.id}">${esc(T(q.texto))}</label><input type="text" id="f-${q.id}" value="${esc(resp[q.id]||'')}" data-resp="${q.id}" ${dis}></div>`;
   const rows=Math.min(12,Math.max(3,Math.ceil(String(resp[q.id]||'').length/80)+1));
-  return `<div class="q"><label for="f-${q.id}">${esc(q.texto)}</label>${q.help?`<div class="help">${esc(q.help)}</div>`:''}
+  return `<div class="q"><label for="f-${q.id}">${esc(T(q.texto))}</label>${T(q.help)?`<div class="help">${esc(T(q.help))}</div>`:''}
     <div class="field"><textarea id="f-${q.id}" rows="${rows}" placeholder="${esc(q.ph||'Tu respuesta…')}" data-resp="${q.id}" ${dis}>${esc(resp[q.id]||'')}</textarea>${MIC_OK&&!locked()?`<button type="button" class="mic" data-mic="${q.id}" aria-label="Dictar respuesta" aria-pressed="false">${MIC}</button>`:''}</div>
     <div class="listening hide" id="lis-${q.id}"><i></i>Escuchando… habla con normalidad y pulsa otra vez para parar</div></div>`;
 }
@@ -405,16 +427,16 @@ function render(){
   stopMic();
   const s=SECCIONES[cur],last=cur===SECCIONES.length-1;
   const titulo=s.hoy?`Tu momento <span class="grad" style="font-style:italic">hoy</span>`:esc(s.titulo);
-  $('main').innerHTML=`<div class="sec-head"><div class="eyebrow">Sección ${s.id}</div><h1 class="display">${titulo}</h1><p>${esc(s.intro)}</p></div>`+
+  $('main').innerHTML=`<div class="sec-head"><div class="eyebrow">Sección ${s.id}</div><h1 class="display">${titulo}</h1><p>${esc(T(s.intro))}</p></div>`+
     (cur===0&&MIC_OK&&!locked()?`<div class="note"><span aria-hidden="true">🎙️</span><span>En cada respuesta larga tienes un micrófono: pulsa, habla y tu voz se convierte en texto. El navegador usa su servicio de dictado para transcribirla. Todo se guarda solo.</span></div>`:'')+
     (locked()?`<div class="note">Ya enviaste tu formulario, así que ahora solo se puede leer. Si necesitas cambiar algo, escríbenos.</div>`:'')+
-    s.preguntas.map(qHtml).join('')+
+    (cur===0&&!cols.camino?s.preguntas.filter(q=>q.tipo==='datos'||q.tipo==='camino').map(qHtml).join(''):s.preguntas.map(qHtml).join(''))+
     `<div class="nav-bottom"><button type="button" class="btn btn-ghost" data-go="${cur-1}" ${cur===0?'disabled':''}>← Anterior</button>
      <button type="button" class="btn btn-aqua" ${last?'id="btn-to-final"':`data-go="${cur+1}"`}>${last?'Terminar':'Siguiente: '+esc(SECCIONES[cur+1].titulo)} →</button></div>`;
   renderProg();
   const a=document.querySelector('nav.secs button.on');if(a&&window.innerWidth<=760)a.scrollIntoView({block:'nearest',inline:'center'});
 }
-function go(i){if(i<0||i>=SECCIONES.length)return;cur=i;render();window.scrollTo({top:0,behavior:'smooth'})}
+function go(i){if(i<0||i>=SECCIONES.length)return;if(i>0&&!cols.camino&&!locked()){toast('Primero dinos si ya tienes pacientes online.');cur=0;render();return}cur=i;render();window.scrollTo({top:0,behavior:'smooth'})}
 
 /* === Guardado === */
 function setSave(t,err){[$('save-state'),$('save-state-2')].forEach(e=>{e.textContent=t;e.classList.toggle('err',!!err)})}
@@ -427,7 +449,7 @@ async function save(){
   setSave('✓ Guardado '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}));
 }
 window.addEventListener('beforeunload',e=>{if(dirty){save();e.preventDefault();e.returnValue=''}});
-function datos(extra){const d={respuestas:resp,porcentaje_completado:pct()};['drive_url','consentimiento',...NUMS.map(n=>n.id),...ESCALAS.map(e=>e.id)].forEach(k=>{d[k]=cols[k]===''||cols[k]===undefined?null:cols[k]});return Object.assign(d,extra||{})}
+function datos(extra){const d={respuestas:resp,porcentaje_completado:pct()};['camino','drive_url','consentimiento',...NUMS.map(n=>n.id),...CONSULTA.map(n=>n.id),...ESCALAS.map(e=>e.id)].forEach(k=>{d[k]=cols[k]===''||cols[k]===undefined?null:cols[k]});return Object.assign(d,extra||{})}
 function numVal(v){v=String(v).trim().replace(/\s/g,'').replace(/€/g,'');if(!v)return null;if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');const n=Number(v);return isFinite(n)?n:NaN}
 
 /* === Eventos === */
@@ -447,6 +469,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.nolose){const k='nolose_'+b.dataset.nolose;resp[k]=!resp[k];if(resp[k])cols[b.dataset.nolose]=null;queueSave();keepScroll(render)}
   else if(b.dataset.mat){resp[b.dataset.mat+'_tiene']=b.dataset.v;queueSave();keepScroll(render)}
   else if(b.dataset.mic){toggleMic(b.dataset.mic,b)}
+  else if(b.dataset.camino){cols.camino=b.dataset.camino;queueSave();keepScroll(render)}
   else if(b.dataset.consent){cols.consentimiento=b.dataset.consent;queueSave();renderConsent()}
 });
 function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
@@ -497,7 +520,7 @@ function openFinal(){
 $('btn-back').onclick=()=>{show('app');render()};
 $('btn-send').onclick=async()=>{
   if(!cols.consentimiento){toast('Elige una opción del consentimiento antes de enviar.');return}
-  const vacias=TODAS.filter(q=>!contestada(q)).length;
+  const vacias=todas().filter(q=>!contestada(q)).length;
   if(vacias&&!confirm('Te quedan '+vacias+' preguntas sin responder. Después de enviarlo ya no podrás editarlo. ¿Lo envías igualmente?'))return;
   await save();
   if(!DEMO){const {data:ok,error}=await db.rpc('punto_partida_guardar',{p_email:userEmail,p_foto:FOTO,p_datos:datos({enviar:true})});
@@ -512,13 +535,15 @@ $('btn-download').onclick=()=>{
   let md=`# Formulario de entrada · Tu punto de partida\n\n> Foto de entrada al programa (Método Fisioterapeuta Digital, AFD). Respuestas de ${resp['0.1']||userEmail}, ${fecha}.\n> Es la foto del punto de partida: no se modifica. Úsala como fuente del pack de contexto de este Proyecto.\n`;
   SECCIONES.forEach(s=>{
     md+=`\n## ${s.id} · ${s.titulo}\n`;
-    s.preguntas.forEach(q=>{
+    s.preguntas.filter(visible).forEach(q=>{
+      if(q.tipo==='camino'){md+=`\n### ¿Ya tienes pacientes online?\n\n${(CAMINOS.find(c=>c.id===cols.camino)||{t:'Sin responder'}).t}\n`;return}
+      if(q.tipo==='consulta'){md+=`\n### Tu consulta de hoy\n\n`+CONSULTA.map(n=>`- ${n.label}: ${cols[n.id]!=null?cols[n.id]+(n.unit?' '+n.unit:''):'sin responder'}`).join('\n')+'\n';return}
       if(q.tipo==='numeros'){md+=`\n### Números de hoy\n\n| Dato | Valor |\n|---|---|\n`+NUMS.map(n=>`| ${n.label} | ${resp['nolose_'+n.id]?'No lo sé':(cols[n.id]!=null?cols[n.id]+(n.unit?' '+n.unit:''):'Sin responder')} |`).join('\n')+'\n';return}
-      if(q.tipo==='escalas'){md+=`\n### Del 1 al 10, hoy\n\n`+ESCALAS.map(e=>`- ${e.label}: ${cols[e.id]?cols[e.id]+'/10':'sin responder'}`).join('\n')+'\n';return}
+      if(q.tipo==='escalas'){md+=`\n### Del 1 al 10, hoy\n\n`+ESCALAS.map(e=>`- ${T(e.label)}: ${cols[e.id]?cols[e.id]+'/10':'sin responder'}`).join('\n')+'\n';return}
       if(q.tipo==='material'){md+=`\n### Material que tengo\n\n`+MATERIAL.map(m=>{const t=resp[m.id+'_tiene'];return `- ${m.t}: ${t==='si'?'Sí'+(resp[m.id+'_donde']?' · '+resp[m.id+'_donde']:''):t==='no'?'No':'Sin responder'}`}).join('\n')+'\n';return}
       if(q.tipo==='datos'){md+=`\n### Sobre mí\n\n`+q.campos.map(c=>`- ${c.t}: ${v(resp[c.id])}`).join('\n')+'\n';return}
       if(q.tipo==='url'){md+=`\n### ${q.texto}\n\n${v(cols.drive_url)}\n`;return}
-      md+=`\n### ${q.texto}\n\n${v(resp[q.id])}\n`;
+      md+=`\n### ${T(q.texto)}\n\n${v(resp[q.id])}\n`;
     });
   });
   md+=`\n## Consentimiento para casos de éxito\n\n${({nombre:'Sí, con mi nombre',anonimo:'Sí, de forma anónima',no:'Prefiero que no'})[cols.consentimiento]||'Sin responder'}\n`;
@@ -541,7 +566,7 @@ async function cargar(email){
   userEmail=email;try{localStorage.setItem(LS_KEY,email)}catch(_){}
   fila=data;resp=data.respuestas||{};cols={};
   $('user-email').textContent=(data.nombre||email).split(' ')[0];
-  ['drive_url','consentimiento',...NUMS.map(n=>n.id),...ESCALAS.map(e=>e.id)].forEach(k=>{if(data[k]!=null)cols[k]=(k.startsWith('escala')||NUMS.some(n=>n.id===k))?+data[k]:data[k]});
+  ['camino','drive_url','consentimiento',...NUMS.map(n=>n.id),...CONSULTA.map(n=>n.id),...ESCALAS.map(e=>e.id)].forEach(k=>{if(data[k]!=null)cols[k]=(k.startsWith('escala')||NUMS.some(n=>n.id===k)||CONSULTA.some(n=>n.id===k))?+data[k]:data[k]});
   show('app');render();setSave(locked()?'Formulario enviado':'Todo guardado');
   return true;
 }

@@ -8,6 +8,9 @@ Formulario de entrada de los alumnos del Método Fisioterapeuta Digital (Academi
 - **Acceso:** como los ejercicios de la academia: el alumno escribe su correo y entra si está activo en `alumnos` y tiene la formación MFD (hoy "Método Especialista Digital") en `alumno_formaciones`. Sin emails de acceso. La página no toca la tabla directamente: todo pasa por las funciones `punto_partida_abrir` y `punto_partida_guardar`, que solo leen y escriben la fila de ese alumno y la bloquean al enviarla. La fila se crea sola la primera vez.
 - **Este repositorio solo contiene la página y las preguntas, que son genéricas.** Ninguna respuesta se guarda aquí.
 
+## Dos caminos en un solo formulario
+La primera pregunta («¿Ya tienes pacientes online?») se guarda en `camino` (`online_regular`, `online_sueltos`, `empiezo`) y adapta el texto de unas 15 preguntas. Los números online se piden a todos (quien empieza pone 0: es su foto de entrada). Quien empieza responde además tres datos de su consulta (`consulta_pacientes_mes`, `consulta_precio_sesion`, `consulta_horas_semana`).
+
 ## Dar de alta a un alumno
 1. Añadir su correo en `alumnos` y asignarle la formación MFD en `alumno_formaciones`.
 2. Enviarle el enlace de la página.
