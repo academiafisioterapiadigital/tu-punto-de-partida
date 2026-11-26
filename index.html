@@ -183,8 +183,8 @@ textarea:focus,input:focus{outline:2px solid var(--aqua);outline-offset:1px;bord
       <form id="login-form" style="display:flex;flex-direction:column;gap:10px">
         <label for="login-email">Correo electrónico</label>
         <input id="login-email" type="email" autocomplete="email" required placeholder="tu@email.com">
-        <button class="btn btn-aqua" id="btn-login" type="submit">Enviarme el enlace de acceso</button>
-        <span style="font-size:13px;color:#9AA0AB;text-align:center;margin-top:4px">Usa el email con el que te diste de alta. Solo tú ves tus respuestas.</span>
+        <button class="btn btn-aqua" id="btn-login" type="submit">Entrar</button>
+        <span style="font-size:13px;color:#9AA0AB;text-align:center;margin-top:4px">Usa el email con el que te diste de alta en el programa.</span>
       </form>
       <div id="login-msg" class="msg hide"></div>
       <div class="foot"><span style="color:var(--aqua)">●</span> Unos 35 minutos · Se guarda solo · Puedes dictar</div>
@@ -354,7 +354,8 @@ const SECCIONES=[
 ];
 
 /* === Estado === */
-const db=DEMO?null:supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}});
+const db=DEMO?null:supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false}});
+const LS_KEY='afd_punto_partida_email';
 let fila=null,resp={},cols={},cur=0,saveTimer=null,dirty=false,userEmail='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -421,12 +422,12 @@ function queueSave(){if(locked())return;dirty=true;setSave('Guardando…');clear
 async function save(){
   if(!dirty)return;dirty=false;
   if(DEMO){setSave('Vista previa: no se guarda');return}
-  const patch=Object.assign({respuestas:resp,porcentaje_completado:pct()},cols);
-  const {error}=await db.from(TABLA).update(patch).eq('id',fila.id);
-  if(error){dirty=true;setSave('No se ha podido guardar. Reintentando…',true);clearTimeout(saveTimer);saveTimer=setTimeout(save,4000);return}
+  const {data:ok,error}=await db.rpc('punto_partida_guardar',{p_email:userEmail,p_foto:FOTO,p_datos:datos()});
+  if(error||!ok){dirty=true;setSave('No se ha podido guardar. Reintentando…',true);clearTimeout(saveTimer);saveTimer=setTimeout(save,4000);return}
   setSave('✓ Guardado '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}));
 }
 window.addEventListener('beforeunload',e=>{if(dirty){save();e.preventDefault();e.returnValue=''}});
+function datos(extra){const d={respuestas:resp,porcentaje_completado:pct()};['drive_url','consentimiento',...NUMS.map(n=>n.id),...ESCALAS.map(e=>e.id)].forEach(k=>{d[k]=cols[k]===''||cols[k]===undefined?null:cols[k]});return Object.assign(d,extra||{})}
 function numVal(v){v=String(v).trim().replace(/\s/g,'').replace(/€/g,'');if(!v)return null;if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(v))v=v.replace(/\./g,'');v=v.replace(',','.');const n=Number(v);return isFinite(n)?n:NaN}
 
 /* === Eventos === */
@@ -449,7 +450,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.consent){cols.consentimiento=b.dataset.consent;queueSave();renderConsent()}
 });
 function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
-$('btn-logout').onclick=async()=>{await save();if(!DEMO)await db.auth.signOut();location.reload()};
+$('btn-logout').onclick=async()=>{await save();try{localStorage.removeItem(LS_KEY)}catch(_){}location.reload()};
 
 /* === Dictado (Web Speech API) === */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -499,8 +500,8 @@ $('btn-send').onclick=async()=>{
   const vacias=TODAS.filter(q=>!contestada(q)).length;
   if(vacias&&!confirm('Te quedan '+vacias+' preguntas sin responder. Después de enviarlo ya no podrás editarlo. ¿Lo envías igualmente?'))return;
   await save();
-  if(!DEMO){const {error}=await db.from(TABLA).update({completado:true,enviado_at:new Date().toISOString(),porcentaje_completado:pct()}).eq('id',fila.id);
-    if(error){toast('No se ha podido enviar. Inténtalo de nuevo.');return}}
+  if(!DEMO){const {data:ok,error}=await db.rpc('punto_partida_guardar',{p_email:userEmail,p_foto:FOTO,p_datos:datos({enviar:true})});
+    if(error||!ok){toast('No se ha podido enviar. Inténtalo de nuevo.');return}}
   fila.completado=true;openFinal();toast('¡Formulario enviado!');
 };
 
@@ -529,33 +530,26 @@ $('login-form').onsubmit=async e=>{
   e.preventDefault();
   const email=$('login-email').value.trim().toLowerCase();if(!email)return;
   const b=$('btn-login');b.disabled=true;b.textContent='Comprobando…';
-  try{
-    const {data:ok,error:e1}=await db.rpc('puede_entrar_punto_partida',{p_email:email});
-    if(e1)throw e1;
-    if(!ok){loginMsg('No encontramos este correo entre los alumnos. Usa el email con el que te diste de alta o escríbenos.');return}
-    const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-    if(error)throw error;
-    loginMsg('Te hemos enviado un enlace a '+email+'. Ábrelo desde este mismo dispositivo para entrar. Si no lo ves, mira en spam o promociones.',true);
-  }catch(_){loginMsg('No hemos podido enviar el enlace. Espera un minuto y vuelve a intentarlo.')}
-  finally{b.disabled=false;b.textContent='Enviarme el enlace de acceso'}
+  try{const ok=await cargar(email);if(!ok)loginMsg('Este correo no tiene acceso al formulario. Usa el email con el que te diste de alta en el programa o escríbenos.')}
+  catch(_){loginMsg('No hemos podido comprobar tu acceso. Revisa tu conexión e inténtalo de nuevo.')}
+  finally{b.disabled=false;b.textContent='Entrar'}
 };
-async function cargar(user){
-  userEmail=user.email;$('user-email').textContent=user.email;
-  let {data,error}=await db.from(TABLA).select('*').eq('foto',FOTO).maybeSingle();
-  if(!error&&!data){
-    const {data:aid}=await db.rpc('mi_alumno_id');
-    if(aid){const r=await db.from(TABLA).insert({alumno_id:aid,foto:FOTO}).select('*').single();data=r.data;error=r.error}
-  }
-  if(error||!data){show('login');loginMsg('Has entrado, pero no hemos podido abrir tu formulario. Escríbenos y lo revisamos.');return}
-  fila=data;resp=data.respuestas||{};
-  ['drive_url','consentimiento',...NUMS.map(n=>n.id),...ESCALAS.map(e=>e.id)].forEach(k=>{if(data[k]!=null)cols[k]=k.startsWith('escala')?+data[k]:(NUMS.some(n=>n.id===k)?+data[k]:data[k])});
+async function cargar(email){
+  const {data,error}=await db.rpc('punto_partida_abrir',{p_email:email,p_foto:FOTO});
+  if(error)throw error;
+  if(!data)return false;
+  userEmail=email;try{localStorage.setItem(LS_KEY,email)}catch(_){}
+  fila=data;resp=data.respuestas||{};cols={};
+  $('user-email').textContent=(data.nombre||email).split(' ')[0];
+  ['drive_url','consentimiento',...NUMS.map(n=>n.id),...ESCALAS.map(e=>e.id)].forEach(k=>{if(data[k]!=null)cols[k]=(k.startsWith('escala')||NUMS.some(n=>n.id===k))?+data[k]:data[k]});
   show('app');render();setSave(locked()?'Formulario enviado':'Todo guardado');
+  return true;
 }
 (async function init(){
   if(DEMO){fila={id:'demo',completado:false};userEmail='vista previa';$('user-email').textContent='Vista previa · no se guarda';show('app');render();setSave('Vista previa: no se guarda');return}
-  const {data:{session}}=await db.auth.getSession();
-  if(session)cargar(session.user);else show('login');
-  db.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_IN'&&s&&!fila)cargar(s.user)});
+  let saved=null;try{saved=localStorage.getItem(LS_KEY)}catch(_){}
+  if(saved){try{if(await cargar(saved))return}catch(_){}}
+  show('login');
 })();
 </script>
 </body>

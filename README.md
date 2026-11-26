@@ -5,11 +5,11 @@ Formulario de entrada de los alumnos del Método Fisioterapeuta Digital (Academi
 - **Publicada en:** https://academiafisioterapiadigital.github.io/tu-punto-de-partida/
 - **Vista previa sin guardar nada:** añade `?demo` al final del enlace.
 - **Datos:** Supabase (proyecto Academia Fisioterapia Digital), tabla `ejercicio_punto_partida`. Una fila por alumno y foto (`entrada` / `salida`). Las respuestas abiertas van en `respuestas`; los 7 números y las 3 escalas de la sección 1 van en columnas propias, para comparar entrada y salida en los casos de éxito. El consentimiento va en `consentimiento` (`nombre`, `anonimo`, `no`).
-- **Acceso:** el alumno escribe su correo (tiene que estar en `alumnos`) y recibe un enlace de acceso (Supabase Auth). Su fila se crea sola al entrar por primera vez. Solo puede leer y guardar su propia fila, y deja de poder editarla al enviarla: lo comprueba la base de datos (RLS), no la página.
+- **Acceso:** como los ejercicios de la academia: el alumno escribe su correo y entra si está activo en `alumnos` y tiene la formación MFD (hoy "Método Especialista Digital") en `alumno_formaciones`. Sin emails de acceso. La página no toca la tabla directamente: todo pasa por las funciones `punto_partida_abrir` y `punto_partida_guardar`, que solo leen y escriben la fila de ese alumno y la bloquean al enviarla. La fila se crea sola la primera vez.
 - **Este repositorio solo contiene la página y las preguntas, que son genéricas.** Ninguna respuesta se guarda aquí.
 
 ## Dar de alta a un alumno
-1. Añadir su correo en `alumnos`.
+1. Añadir su correo en `alumnos` y asignarle la formación MFD en `alumno_formaciones`.
 2. Enviarle el enlace de la página.
 
 ## Funciones
