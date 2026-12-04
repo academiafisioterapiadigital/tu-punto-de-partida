@@ -327,7 +327,7 @@ function render(){
     <p>Respuestas cortas: una o dos líneas bastan. Todo se guarda solo y puedes dictar con el micrófono.${ctx.enviado?' <b>Ya enviaste esta semana:</b> si cambias algo, se actualiza.':''}</p></div>`;
   /* 1 */
   h+=`<div class="blk"><div class="blk-h"><span>1</span><h2>Tu roca de esta semana</h2></div>`;
-  h+=ctx.roca_anterior?`<div class="roca"><small>Tu roca</small><p>${esc(ctx.roca_anterior)}</p></div>`:area('roca_anterior','¿Cuál era tu roca esta semana?',{help:'La tarea o el avance principal en el que querías poner tu energía.'});
+  h+=ctx.roca_anterior?`<div class="roca"><small>Tu roca</small><p>${esc(ctx.roca_anterior)}</p></div>`:area('roca_anterior','¿Cuál ha sido tu roca esta semana?',{help:'La tarea principal en la que te has enfocado: a la que más tiempo o energía has dedicado.'});
   h+=`<div class="q">${chips('roca_avance',AVANCE.map(a=>a+' %'),'¿Cuánto has avanzado en ella?')}</div></div>`;
   /* 2 */
   h+=`<div class="blk"><div class="blk-h"><span>2</span><h2>Esta semana en números</h2></div>${numQ('horas','¿Cuántas horas has dedicado al proyecto online?','horas')}${numQ('horas_roca','De esas horas, ¿cuántas se han enfocado en tu tarea principal?','horas')}</div>`;
