@@ -19,3 +19,16 @@ La primera pregunta («¿Ya tienes pacientes online?») se guarda en `camino` (`
 - Guardado automático mientras escribe.
 - Dictado por voz en las respuestas largas (reconocimiento de voz del navegador: Chrome, Edge y Safari).
 - Al terminar: consentimiento para casos de éxito, envío y descarga de `formulario-entrada.md` para subirlo a su Proyecto de Claude.
+
+---
+
+# Tu semana · Formulario de seguimiento semanal (`/semana/`)
+
+- **Publicada en:** https://academiafisioterapiadigital.github.io/tu-punto-de-partida/semana/ (vista previa sin guardar: añade `?demo`).
+- **Datos:** Supabase, tablas `seguimiento_alumnos` (ficha: programa, fechas, etapas, testimonio) y `seguimiento_semanal` (una fila por alumno y semana; respuestas en `respuestas`).
+- **Acceso:** el alumno escribe su correo y entra si está activo en `alumnos` y tiene ficha activa en `seguimiento_alumnos`. Todo pasa por `semana_abrir` y `semana_guardar`.
+- **Semana:** la decide la base de datos. El formulario de una semana se abre el jueves y se puede rellenar hasta el miércoles siguiente (hora de Canarias). Se puede corregir después de enviarlo mientras esa semana siga abierta.
+- **Partes:** cuatro bloques generales iguales para todos (la roca, los números, cómo te has sentido, la roca de la próxima semana) y «Tu foco del mes», que depende de las etapas del alumno (`etapas` en su ficha; puede tener varias a la vez). Etapas: `crear_servicio`, `revisar_servicio`, `red_cercana`, `arrancar_contenido` (con contador de 30 contenidos), `optimizar_contenido`, `lead_magnet`, `ventas`.
+
+## Dar de alta a un alumno en el seguimiento
+Insertar su fila en `seguimiento_alumnos` con sus etapas y enviarle el enlace.
