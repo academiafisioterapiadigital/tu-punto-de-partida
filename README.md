@@ -32,3 +32,14 @@ La primera pregunta («¿Ya tienes pacientes online?») se guarda en `camino` (`
 
 ## Dar de alta a un alumno en el seguimiento
 Insertar su fila en `seguimiento_alumnos` con sus etapas y enviarle el enlace.
+
+---
+
+# Tu estrategia · Diagnóstico de estrategia de contenido (`/estrategia/`)
+
+- **Publicada en:** https://academiafisioterapiadigital.github.io/tu-punto-de-partida/estrategia/ (vista previa sin guardar en la base de datos: añade `?demo`).
+- **Para qué:** herramienta de las clases extra de estrategia de contenido (bloque Rompe la Cuarta Pared). El alumno responde sobre su cuenta, pega los datos de sus últimos 10 reels (con una instrucción que copia en Claude con vidIQ o el navegador) y recibe su foco, su reparto 6-2-1-1, su ruta de 10 reels, su calendario, lo que ya le funciona, ajustes y el menú de formatos por función con ejemplos.
+- **Datos:** Supabase, tabla `ejercicio_tu_estrategia`. Una fila por cada vez que el alumno hace el test (historial: puede ver informes anteriores). `datos` = respuestas y sus 10 reels; `resultado` = foco y cifras calculadas.
+- **Acceso:** el alumno escribe su correo y entra si está activo en `alumnos`. Todo pasa por `estrategia_abrir` y `estrategia_guardar`. Si ya hizo el test, entra directamente a sus formatos; puede repetir el test cuando quiera.
+- **Formatos:** el menú y sus enlaces viven en el propio `index.html` (objeto `FM`). La lista de trabajo está en afd-brain: `20-formacion/modulos/rompe-la-cuarta-pared/clases-extra-estrategia/ejemplos-de-formatos.md`.
+- **Descarga:** al final, el alumno descarga su informe en `.md` para dárselo a su Claude.
