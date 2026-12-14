@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tu estrategia de contenido · preview</title>
+<title>Tu estrategia · AFD</title>
 <meta name="claude:search" content="Vista previa de un formulario por etapas para diagnosticar la estrategia de contenido de una cuenta de Instagram. Se responden datos de la cuenta, se pegan los datos de los últimos 10 reels, se cuenta cómo se decide qué publicar y qué resultados llegan, y al final aparece la estrategia paso a paso: foco, reparto, ruta de 10 piezas y calendario. Estilo de formulario de academia con cuadrícula de fondo, tarjetas blancas y acentos agua marina y rosa.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -29,8 +29,26 @@ main{max-width:820px;margin:0 auto;padding:28px 18px 90px;display:flex;flex-dire
 .head p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
 .demo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--amberTint);color:var(--amberInk);font-size:13px;font-weight:600;border-radius:14px;padding:10px 14px}
 .demo button{font:inherit;font-weight:700;border:1px solid #E8C98F;background:#fff;color:var(--amberInk);border-radius:10px;padding:6px 12px;cursor:pointer}
-#login{display:none;max-width:820px;margin:0 auto;padding:28px 18px 90px;flex-direction:column;gap:18px}
-#login h1{font-size:clamp(54px,9vw,92px)}
+#login{display:none;max-width:1080px;margin:0 auto;padding:28px 18px 90px;flex-direction:column;gap:22px}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.lgrid{grid-template-columns:1fr}}
+.lleft{display:flex;flex-direction:column;gap:16px}
+.lleft h1{font-size:clamp(54px,8vw,92px)}
+.lleft .sub{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);text-transform:uppercase;margin:0;line-height:1.05}
+.ltxt{margin:0;font-size:17px;line-height:1.65;color:var(--muted)}
+.funcs{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.funcs p{margin:0;line-height:1.6;color:var(--ink2)}
+.fdots{display:grid;grid-template-columns:repeat(2,20px);gap:6px;flex:none;margin-top:4px}.fdots i{width:20px;height:20px;border-radius:7px;display:block}
+.ldark{background:#12151B;color:#fff;border-radius:26px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;position:sticky;top:20px;box-shadow:0 30px 60px rgba(18,21,27,.18)}
+.lpill{align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#22BFB9;background:rgba(34,191,185,.12);border-radius:999px;padding:7px 14px}.lpill i{width:8px;height:8px;border-radius:50%;background:#22BFB9}
+.ldark h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,4vw,42px);text-transform:uppercase;line-height:1;margin:0}
+.ldark .lead{margin:0;color:#C9CDD4;font-size:16px}.ldark .lead b{color:#fff}
+.lsep{height:1px;background:#2A2E36}
+#login-form{display:flex;flex-direction:column;gap:10px}#login-form label{font-size:14px;font-weight:600;color:#C9CDD4}
+#login-form input{background:#1C2029;border:1px solid #2F3440;color:#fff}#login-form .btn.main{margin-left:0;width:100%}
+.lnote{font-size:13px;color:#9AA0AB;text-align:center}
+.lmsg{color:#F29BC1;font-weight:600;font-size:14px;min-height:1em}
+.lfoot{font-size:13px;color:#9AA0AB}.lfoot span{color:#22BFB9}
 body.live.pre #login{display:flex}body.live.pre main,body.live.pre .userbar{display:none}
 .userbar{display:none}body.live .userbar{display:flex;justify-content:flex-end;gap:12px;align-items:center;max-width:820px;margin:0 auto;padding:12px 18px 0;font-size:14px;color:var(--soft)}
 body.live.dk .userbar{color:#B9C7C8}.userbar button{background:none;border:0;font:inherit;text-decoration:underline;color:inherit;cursor:pointer}
@@ -56,10 +74,21 @@ body.showlogin #login{display:flex}body.showlogin main{display:none}
 .prog span.on{color:var(--aquaInk)}.prog span.on i{background:linear-gradient(90deg,#3FB2B0,#A89BC0)}.prog span.done i{background:var(--aqua)}
 @media(max-width:560px){.prog span b{display:none}}
 </style>
-<section id="login"><img class="logo" src="../logo-afd.png" alt="Academia de Fisioterapia Digital" onerror="this.remove()"><div class="eyebrow">Estrategia de contenido</div><h1 class="display">Tu <span class="grad">estrategia</span></h1>
+<section id="login"><img class="logo" src="../logo-afd.png" alt="Academia de Fisioterapia Digital" onerror="this.remove()">
+<div class="lgrid"><div class="lleft">
+<div class="eyebrow">Estrategia de contenido</div>
+<h1 class="display">Tu <span class="grad">estrategia</span></h1>
+<p class="sub">Descubre cómo enfocar tu contenido <span class="mark">ahora</span></p>
+<p class="ltxt">Con los datos de tus últimos 10 reels vas a ver qué te está funcionando, qué te toca priorizar y cómo repartir lo que publiques. Al final tendrás tu ruta, tu calendario y un menú de formatos con ejemplos reales para cada función.</p>
+<div class="funcs"><div class="fdots"><i style="background:#22BFB9"></i><i style="background:#E58BB0"></i><i style="background:#A89BC0"></i><i style="background:#F0B062"></i></div><p>Cada reel tiene una función: <b>que te descubran, que conecten contigo, que conozcan tu visión o que vean lo que consigues.</b> Cuando sabes cuál toca, decidir qué publicar deja de depender de la inspiración del día.</p></div>
 <div class="clases"><span>✦</span><div><strong>Antes de empezar: mira las clases</strong><p>Esta herramienta es la continuación de las clases de estrategia de contenido que tienes en la plataforma. Sin ellas, es normal que no sepas interpretar tu resultado ni sacarle partido a los formatos. <b class="u">Si todavía no las has visto, empieza por ahí.</b></p></div></div>
-<form id="login-form" class="lcard"><label for="login-email">Entra con tu correo</label><input id="login-email" type="email" autocomplete="email" required placeholder="tu@email.com"><button class="btn main" type="submit">Entrar</button><span id="login-msg" class="lmsg"></span><small>Usa el email con el que te diste de alta en el programa. Si ya hiciste el test, entrarás directamente a tus formatos.</small></form></section>
-<div class="userbar"><span id="hola"></span><button id="logout" type="button">Salir</button></div>
+</div>
+<div class="ldark"><div class="lpill"><i></i>Tu estrategia</div><h2>Tu estrategia, en 15 minutos</h2><p class="lead"><b>Entra con tu email</b> y analiza tu cuenta.</p><div class="lsep"></div>
+<form id="login-form"><label for="login-email">Correo electrónico</label><input id="login-email" type="email" autocomplete="email" required placeholder="tu@email.com"><button class="btn main" type="submit">Entrar</button><span class="lnote">Usa el email con el que te diste de alta en el programa.</span></form>
+<span id="login-msg" class="lmsg"></span>
+<div class="lfoot"><span>●</span> Unos 15 minutos · Se guarda solo · Vuelve a tus formatos cuando quieras</div></div>
+</div></section>
+<div class="userbar"><span id="saveSt"></span><span id="hola"></span><button id="logout" type="button">Salir</button></div>
 <main>
 <div class="head">
 <div class="eyebrow">Estrategia de contenido</div>
@@ -419,7 +448,7 @@ $('res').addEventListener('click',e=>{const a=e.target.closest('.fnav a');if(a){
 $('demo').addEventListener('click',()=>{$('arroba').value='@theimpulsefisio';$('seg').value=9087;$('ritmo').value=5;$('meses').value=24;st.mant='si';st.ads='si';st.base=['b','c','d'];st.aud='pac';$('int').value=6;$('con').value=1;$('intT').value='El de «No hagas todo lo que ves en Instagram»';$('conT').value='Me escribió por el reel del snatch';$('paste').value=JOSE.map(r=>`${r[0]} | ${tipoName[r[1]]} | ${r[2]} | ${r[3]}`).join('\n');reelsReady=false;pasteOpen=false;document.querySelectorAll('.chips').forEach(g=>g._paint());show(0)});
 const LIVE=/github\.io$/.test(location.hostname)&&!/[?&]demo/.test(location.search);
 let INF=[],CUR=0,EMAIL='',DB=null;const KEY='afd-tu-estrategia-v2';
-const snap=()=>({arroba:$('arroba').value,seg:$('seg').value,ritmo:$('ritmo').value,meses:$('meses').value,nuevo:$('nuevo').value,int:$('int').value,con:$('con').value,intT:$('intT').value,conT:$('conT').value,st:{...st},R:rows().map(r=>[r.t,r.tipo,r.v,r.c])});
+const snap=()=>({paste:$('paste').value,ready:reelsReady,arroba:$('arroba').value,seg:$('seg').value,ritmo:$('ritmo').value,meses:$('meses').value,nuevo:$('nuevo').value,int:$('int').value,con:$('con').value,intT:$('intT').value,conT:$('conT').value,st:{...st},R:reelsReady?rows().map(r=>[r.t,r.tipo,r.v,r.c]):[]});
 const demoLoad=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
 const demoSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(INF))}catch(e){}};
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)};
@@ -429,11 +458,16 @@ const fFecha=f=>new Date(f).toLocaleDateString('es-ES',{day:'numeric',month:'sho
 const histUI=()=>{const el=$('hist');if(!el)return;if(INF.length<2){el.innerHTML='';return}
 el.innerHTML=`<div class="hist"><strong>Tus informes</strong><div class="hchips">${INF.map((x,i)=>`<button data-h="${i}" class="${i===CUR?'on':''}">${fFecha(x.fecha)}${i===0?' · último':''}<small>${esc((x.resultado&&x.resultado.prioridad||'').replace('Tu prioridad: ',''))}</small></button>`).join('')}</div>${CUR>0?`<p class="hold">Estás viendo tu informe del ${fFecha(INF[CUR].fecha)}. <button data-h="0">Volver al último</button></p>`:''}</div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;CUR=+b.dataset.h;restore(INF[CUR].datos);jump(0)});
-const persist=async()=>{const d=snap(),r=RESU;if(LIVE){try{const{data,error}=await DB.rpc('estrategia_guardar',{p_email:EMAIL,p_datos:d,p_resultado:r});if(error||!data)throw error;INF.unshift({id:data.id,fecha:data.fecha,datos:d,resultado:r})}catch(x){toast('No hemos podido guardar tu informe. Revisa tu conexión y vuelve a pulsar «Ver mi estrategia».');return}}else{INF.unshift({fecha:new Date().toISOString(),datos:d,resultado:r});demoSave()}CUR=0;histUI()};
+const persist=async()=>{const d=snap(),r=RESU;if(LIVE){try{const{data,error}=await DB.rpc('estrategia_guardar',{p_email:EMAIL,p_datos:d,p_resultado:r});if(error||!data)throw error;INF.unshift({id:data.id,fecha:data.fecha,datos:d,resultado:r});BORR=null;$('saveSt').textContent='Informe guardado'}catch(x){toast('No hemos podido guardar tu informe. Revisa tu conexión y vuelve a pulsar «Ver mi estrategia».');return}}else{INF.unshift({fecha:new Date().toISOString(),datos:d,resultado:r});demoSave()}CUR=0;histUI()};
+let BORR=null,svT=null;
+const loadDraft=(d,et)=>{['arroba','seg','ritmo','meses','nuevo','int','con','intT','conT','paste'].forEach(k=>$(k).value=d[k]??'');Object.assign(st,{mant:null,ads:null,base:[],aud:null},d.st||{});if(d.ready&&d.R&&d.R.length){table(d.R);reelsReady=true}else{reelsReady=false;$('tbl').innerHTML=''}pasteOpen=!!d.paste;document.querySelectorAll('.chips').forEach(g=>g._paint());show(Math.min(3,et||0))};
+const saveDraft=()=>{if(!LIVE||!EMAIL||stage>=4)return;clearTimeout(svT);$('saveSt').textContent='Guardando…';svT=setTimeout(async()=>{try{const{error}=await DB.rpc('estrategia_borrador',{p_email:EMAIL,p_datos:snap(),p_etapa:stage});if(error)throw error;BORR={datos:snap(),etapa:stage};$('saveSt').textContent='Todo guardado'}catch(x){$('saveSt').textContent='Sin guardar: revisa tu conexión'}},1200)};
+document.querySelector('main').addEventListener('input',saveDraft);
+document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('.chips button,#fill,#manual,[data-next],[data-back],#unfold'))setTimeout(saveDraft,50)});
 const backBox=()=>{$('back').style.display=INF.length?'flex':'none'};
 $('goF').addEventListener('click',()=>{if(INF.length){CUR=0;restore(INF[0].datos);jump(3)}});
 $('goR').addEventListener('click',()=>{if(INF.length){CUR=0;restore(INF[0].datos)}});
-const redo=()=>{['arroba','seg','ritmo','meses','nuevo','int','con','intT','conT','paste'].forEach(k=>$(k).value='');Object.assign(st,{mant:null,ads:null,base:[],aud:null});reelsReady=false;pasteOpen=false;$('tbl').innerHTML='';document.querySelectorAll('.chips').forEach(g=>g._paint());backBox();show(0)};
+const redo=()=>{if(LIVE&&BORR){loadDraft(BORR.datos,BORR.etapa);return}['arroba','seg','ritmo','meses','nuevo','int','con','intT','conT','paste'].forEach(k=>$(k).value='');Object.assign(st,{mant:null,ads:null,base:[],aud:null});reelsReady=false;pasteOpen=false;$('tbl').innerHTML='';document.querySelectorAll('.chips').forEach(g=>g._paint());backBox();show(0)};
 $('redo').addEventListener('click',redo);
 $('redo2').addEventListener('click',redo);
 const SEEN='afd-vistos';const seenGet=()=>{try{return JSON.parse(localStorage.getItem(SEEN)||'[]')}catch(e){return[]}};
@@ -450,7 +484,7 @@ if(LIVE){document.body.classList.add('live','pre');
 const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=()=>{DB=window.supabase.createClient('https://xmtmezkoebowgsbxeenv.supabase.co','sb_publishable_rrBIvhm28Cgpb13g9daXZQ_yoc8HOHc',{auth:{persistSession:false}});const saved=(()=>{try{return localStorage.getItem('afd-estrategia-email')}catch(e){return null}})();if(saved){$('login-email').value=saved}};document.head.appendChild(s);
 $('login-form').addEventListener('submit',async ev=>{ev.preventDefault();const em=$('login-email').value.trim().toLowerCase(),msg=$('login-msg');msg.textContent='Comprobando…';if(!DB){msg.textContent='Cargando, vuelve a intentarlo en unos segundos.';return}
 const{data,error}=await DB.rpc('estrategia_abrir',{p_email:em});if(error){msg.textContent='Ha habido un problema de conexión. Inténtalo de nuevo.';return}if(!data){msg.textContent='No encontramos este correo entre los alumnos activos. Usa el email con el que te diste de alta en el programa.';return}
-EMAIL=em;try{localStorage.setItem('afd-estrategia-email',em)}catch(x){}INF=data.informes||[];document.body.classList.remove('pre');$('hola').textContent=data.nombre?`Hola, ${String(data.nombre).split(' ')[0]}`:'';backBox();if(INF.length){CUR=0;restore(INF[0].datos);jump(3)}else show(0)});
+EMAIL=em;try{localStorage.setItem('afd-estrategia-email',em)}catch(x){}INF=data.informes||[];BORR=data.borrador||null;document.body.classList.remove('pre');$('hola').textContent=data.nombre?`Hola, ${String(data.nombre).split(' ')[0]}`:'';backBox();if(INF.length){CUR=0;restore(INF[0].datos);jump(3)}else if(BORR){loadDraft(BORR.datos,BORR.etapa)}else show(0)});
 $('logout').addEventListener('click',()=>{try{localStorage.removeItem('afd-estrategia-email')}catch(x){}location.reload()});
 }else{INF=demoLoad();backBox();show(0);if(INF.length){try{CUR=0;restore(INF[0].datos);jump(3)}catch(e){show(0)}}}
 }
