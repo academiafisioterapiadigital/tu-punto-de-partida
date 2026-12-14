@@ -105,7 +105,7 @@ body.showlogin #login{display:flex}body.showlogin main{display:none}
 <p>Cuatro pasos cortos. Al final tendrás tu foco, cómo repartir tu contenido y tu calendario.</p>
 <div class="clases"><span>✦</span><div><strong>Antes de empezar: mira las clases</strong><p>Esta herramienta es la continuación de las clases de estrategia de contenido que tienes en la plataforma. Sin ellas, es normal que no sepas interpretar tu resultado ni sacarle partido a los formatos. <b class="u">Si todavía no las has visto, empieza por ahí.</b></p></div></div>
 <div class="demo">Vista previa: puedes rellenarlo tú o cargar el caso de José (datos públicos; interesados y contratados inventados). <button id="demo">Cargar a José</button><button id="demoF">Ir directo a los formatos ✦</button><button id="demoL">Ver la pantalla de entrada</button></div>
-<div class="retorno" id="back"><div><strong>Ya tienes tu estrategia</strong><span>Vuelve a tus formatos cuando quieras, o repite el test cuando tengas datos nuevos.</span></div><div class="bk"><button class="btn main" id="goF">Ir a tus formatos ✦</button><button class="btn back" id="goR">Ver tu estrategia</button><button class="link" id="redo">Repetir el test</button></div></div>
+<div class="retorno" id="back"><div><strong>Ya tienes tu estrategia</strong><span>Vuelve a tus formatos cuando quieras, o repite el test cuando tengas datos nuevos.</span></div><div class="bk"><button class="btn main" id="goF">Ir a tus formatos ✦</button><button class="btn back" id="goR">Ver tu estrategia</button></div></div>
 </div>
 <div class="prog" id="prog"><span><i></i><b>01 · Tu cuenta</b></span><span><i></i><b>02 · Tus reels</b></span><span><i></i><b>03 · Tu proceso</b></span><span><i></i><b>04 · Resultados</b></span><span><i></i><b>Tu estrategia</b></span></div>
 
@@ -476,7 +476,6 @@ const backBox=()=>{$('back').style.display=INF.length?'flex':'none'};
 $('goF').addEventListener('click',()=>{if(INF.length){CUR=0;restore(INF[0].datos);jump(3)}});
 $('goR').addEventListener('click',()=>{if(INF.length){CUR=0;restore(INF[0].datos)}});
 const redo=()=>{if(LIVE&&BORR){loadDraft(BORR.datos,BORR.etapa);return}['arroba','seg','ritmo','meses','nuevo','int','con','intT','conT','paste'].forEach(k=>$(k).value='');Object.assign(st,{mant:null,ads:null,base:[],aud:null});reelsReady=false;pasteOpen=false;$('tbl').innerHTML='';document.querySelectorAll('.chips').forEach(g=>g._paint());backBox();show(0)};
-$('redo').addEventListener('click',redo);
 $('redo2').addEventListener('click',redo);
 const SEEN='afd-vistos';const seenGet=()=>{try{return JSON.parse(localStorage.getItem(SEEN)||'[]')}catch(e){return[]}};
 const markSeen=()=>{const s=seenGet();document.querySelectorAll('.vb').forEach(a=>a.classList.toggle('seen',s.includes(a.dataset.u)))};
