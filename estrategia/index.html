@@ -37,6 +37,8 @@ body.live.dk .userbar{color:#B9C7C8}.userbar button{background:none;border:0;fon
 body.live .demo,body.live .head .clases{display:none!important}
 .logo{height:44px;width:auto;align-self:flex-start}
 .clases{display:flex;gap:16px;align-items:flex-start;background:#FDF1E0;border:2px solid #F0B062;border-radius:22px;padding:20px 22px;color:#5A3A08}
+.clases .u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+body.showlogin #login{display:flex}body.showlogin main{display:none}
 .clases>span{font-size:30px;line-height:1;color:#E09A2E}.clases strong{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(26px,4vw,34px);text-transform:uppercase;line-height:1;margin-bottom:6px;color:#3D2705}.clases p{margin:0;line-height:1.6;font-size:16px}
 .lcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}.lcard label{font-weight:700;font-size:18px}.lcard .btn.main{margin-left:0}.lcard small{color:var(--soft);font-size:13px}.lmsg{color:var(--pinkInk);font-weight:600;font-size:14px;min-height:1em}
 .recl{margin:12px 0 0!important;color:var(--c-pru)!important;font-weight:600;font-size:15px!important}
@@ -55,7 +57,7 @@ body.live .demo,body.live .head .clases{display:none!important}
 @media(max-width:560px){.prog span b{display:none}}
 </style>
 <section id="login"><img class="logo" src="../logo-afd.png" alt="Academia de Fisioterapia Digital" onerror="this.remove()"><div class="eyebrow">Estrategia de contenido</div><h1 class="display">Tu <span class="grad">estrategia</span></h1>
-<div class="clases"><span>✦</span><div><strong>Antes de empezar: mira las clases</strong><p>Esta herramienta es la continuación de las clases de estrategia de contenido que tienes en la plataforma. Sin ellas, es normal que no sepas interpretar tu resultado ni sacarle partido a los formatos. Si todavía no las has visto, empieza por ahí.</p></div></div>
+<div class="clases"><span>✦</span><div><strong>Antes de empezar: mira las clases</strong><p>Esta herramienta es la continuación de las clases de estrategia de contenido que tienes en la plataforma. Sin ellas, es normal que no sepas interpretar tu resultado ni sacarle partido a los formatos. <b class="u">Si todavía no las has visto, empieza por ahí.</b></p></div></div>
 <form id="login-form" class="lcard"><label for="login-email">Entra con tu correo</label><input id="login-email" type="email" autocomplete="email" required placeholder="tu@email.com"><button class="btn main" type="submit">Entrar</button><span id="login-msg" class="lmsg"></span><small>Usa el email con el que te diste de alta en el programa. Si ya hiciste el test, entrarás directamente a tus formatos.</small></form></section>
 <div class="userbar"><span id="hola"></span><button id="logout" type="button">Salir</button></div>
 <main>
@@ -64,8 +66,8 @@ body.live .demo,body.live .head .clases{display:none!important}
 <h1 class="display">Tu <span class="grad">estrategia</span></h1>
 <p class="sub">Mira tu cuenta con datos y descubre <span class="mark">en qué enfocarte ahora</span></p>
 <p>Cuatro pasos cortos. Al final tendrás tu foco, cómo repartir tu contenido y tu calendario.</p>
-<div class="clases"><span>✦</span><div><strong>Antes de empezar: mira las clases</strong><p>Esta herramienta es la continuación de las clases de estrategia de contenido que tienes en la plataforma. Sin ellas, es normal que no sepas interpretar tu resultado ni sacarle partido a los formatos. Si todavía no las has visto, empieza por ahí.</p></div></div>
-<div class="demo">Vista previa: puedes rellenarlo tú o cargar el caso de José (datos públicos; interesados y contratados inventados). <button id="demo">Cargar a José</button><button id="demoF">Ir directo a los formatos ✦</button></div>
+<div class="clases"><span>✦</span><div><strong>Antes de empezar: mira las clases</strong><p>Esta herramienta es la continuación de las clases de estrategia de contenido que tienes en la plataforma. Sin ellas, es normal que no sepas interpretar tu resultado ni sacarle partido a los formatos. <b class="u">Si todavía no las has visto, empieza por ahí.</b></p></div></div>
+<div class="demo">Vista previa: puedes rellenarlo tú o cargar el caso de José (datos públicos; interesados y contratados inventados). <button id="demo">Cargar a José</button><button id="demoF">Ir directo a los formatos ✦</button><button id="demoL">Ver la pantalla de entrada</button></div>
 <div class="retorno" id="back"><div><strong>Ya tienes tu estrategia</strong><span>Vuelve a tus formatos cuando quieras, o repite el test cuando tengas datos nuevos.</span></div><div class="bk"><button class="btn main" id="goF">Ir a tus formatos ✦</button><button class="btn back" id="goR">Ver tu estrategia</button><button class="link" id="redo">Repetir el test</button></div></div>
 </div>
 <div class="prog" id="prog"><span><i></i><b>01 · Tu cuenta</b></span><span><i></i><b>02 · Tus reels</b></span><span><i></i><b>03 · Tu proceso</b></span><span><i></i><b>04 · Resultados</b></span><span><i></i><b>Tu estrategia</b></span></div>
@@ -442,6 +444,8 @@ $('demoF').addEventListener('click',()=>{const J=JOSE.map(r=>[...r]);const old=J
 INF=[];restore({...base,seg:8650,meses:21,int:2,con:0,R:old});INF.push({fecha:new Date(Date.now()-90*864e5).toISOString(),datos:snap(),resultado:RESU});
 restore({...base,seg:9087,int:6,R:J});INF.unshift({fecha:new Date().toISOString(),datos:snap(),resultado:RESU});demoSave();CUR=0;histUI();jump(3)});
 /* acceso */
+$('demoL').addEventListener('click',()=>{document.body.classList.add('showlogin');window.scrollTo(0,0)});
+if(!LIVE)$('login-form').addEventListener('submit',ev=>{ev.preventDefault();document.body.classList.remove('showlogin')});
 if(LIVE){document.body.classList.add('live','pre');
 const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=()=>{DB=window.supabase.createClient('https://xmtmezkoebowgsbxeenv.supabase.co','sb_publishable_rrBIvhm28Cgpb13g9daXZQ_yoc8HOHc',{auth:{persistSession:false}});const saved=(()=>{try{return localStorage.getItem('afd-estrategia-email')}catch(e){return null}})();if(saved){$('login-email').value=saved}};document.head.appendChild(s);
 $('login-form').addEventListener('submit',async ev=>{ev.preventDefault();const em=$('login-email').value.trim().toLowerCase(),msg=$('login-msg');msg.textContent='Comprobando…';if(!DB){msg.textContent='Cargando, vuelve a intentarlo en unos segundos.';return}
