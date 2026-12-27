@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tus historias · AFD</title>
+<meta name="claude:search" content="Vista previa de un test por etapas para diagnosticar las historias de Instagram de un fisioterapeuta: datos de la cuenta, tabla de historias del último mes, forma de trabajar y recursos. Al final muestra su escenario, su semana con funciones, su balance y por dónde empezar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: formulario de alumna AFD, cercano, paso a paso
+IDEA: el sistema visual de «Tu semana», por etapas
+PICTURE: el propio formulario y su estrategia
+COLOUR/TYPE: blanco con cuadrícula, agua marina, rosa, campos topo; Barlow Condensed + Inter
+LAYOUT: una columna, una etapa cada vez */
+:root{color-scheme:light;--ink:#12151B;--ink2:#3D4350;--muted:#4B5260;--soft:#5C6370;--line:#E6E8EC;--line2:#DAD6D0;--field:#F3F1ED;--dark:#0F1115;--aqua:#22BFB9;--aquaInk:#0E7C77;--aquaTint:#DDF5F2;--pink:#E58BB0;--pinkInk:#A2386A;--pinkTint:#FCE7EF;--amberTint:#FDF1E0;--amberInk:#8A5A12;--violetTint:#ECEAF6;--violetInk:#4A3F86}
+*{box-sizing:border-box;min-width:0}html{background:#fff}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background-color:#fff;background-image:radial-gradient(600px 460px at 10% 12%,rgba(34,191,185,.13),transparent 70%),radial-gradient(520px 420px at 60% 60%,rgba(240,176,98,.10),transparent 70%),radial-gradient(520px 420px at 95% 8%,rgba(229,139,176,.13),transparent 70%),linear-gradient(#F1F2F4 1px,transparent 1px),linear-gradient(90deg,#F1F2F4 1px,transparent 1px);background-size:auto,auto,auto,90px 90px,90px 90px;background-attachment:fixed;min-height:100vh;overflow-x:clip}
+.display{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;margin:0;line-height:.9}
+.grad{background:linear-gradient(90deg,#3FB2B0,#A89BC0 38%,#E58BB0 66%,#F0B062);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{background:linear-gradient(transparent 55%,#8FD9D0 55%);padding:0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+main{max-width:820px;margin:0 auto;padding:28px 18px 90px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+.head{display:flex;flex-direction:column;gap:12px}.head h1{font-size:clamp(54px,9vw,92px)}
+.head .sub{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);text-transform:uppercase;margin:0;line-height:1.05}
+.head p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
+.head p.sub{color:var(--ink)}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--amberTint);color:var(--amberInk);font-size:13px;font-weight:600;border-radius:14px;padding:10px 14px}
+.demo button{font:inherit;font-weight:700;border:1px solid #E8C98F;background:#fff;color:var(--amberInk);border-radius:10px;padding:6px 12px;cursor:pointer}
+#login{display:none;max-width:1080px;margin:0 auto;padding:28px 18px 90px;flex-direction:column;gap:22px}
+.ltop{display:flex;flex-direction:column;gap:14px}.ltop h1{font-size:clamp(54px,8vw,92px)}.ltop .sub{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);text-transform:uppercase;margin:0;line-height:1.05}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:36px;align-items:start}
+@media(max-width:820px){.lgrid{grid-template-columns:1fr}}
+.lleft{display:flex;flex-direction:column;gap:16px}
+.lleft h1{font-size:clamp(54px,8vw,92px)}
+.lleft .sub{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);text-transform:uppercase;margin:0;line-height:1.05}
+.ltxt{margin:0;font-size:17px;line-height:1.65;color:var(--muted)}
+.funcs{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.funcs p{margin:0;line-height:1.6;color:var(--ink2)}
+.fdots{display:grid;grid-template-columns:repeat(2,20px);gap:6px;flex:none;margin-top:4px}.fdots i{width:20px;height:20px;border-radius:7px;display:block}
+.ldark{background:#12151B;color:#fff;border-radius:26px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;position:sticky;top:20px;box-shadow:0 30px 60px rgba(18,21,27,.18)}
+.lpill{align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#22BFB9;background:rgba(34,191,185,.12);border-radius:999px;padding:7px 14px}.lpill i{width:8px;height:8px;border-radius:50%;background:#22BFB9}
+.ldark h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);text-transform:uppercase;line-height:1;margin:0}
+.ldark .lead{margin:0;color:#C9CDD4;font-size:16px}.ldark .lead b{color:#fff}
+.lsep{height:1px;background:#2A2E36}
+#login-form{display:flex;flex-direction:column;gap:10px}#login-form label{font-size:14px;font-weight:600;color:#C9CDD4}
+#login-form input{background:#1C2029;border:1px solid #2F3440;color:#fff}#login-form .btn.main{margin-left:0;width:100%}
+.lnote{font-size:13px;color:#9AA0AB;text-align:center}
+.lmsg{color:#F29BC1;font-weight:600;font-size:14px;min-height:1em}
+.lfoot{font-size:13px;color:#9AA0AB}.lfoot span{color:#22BFB9}
+body.live.pre #login{display:flex}body.live.pre main,body.live.pre .userbar{display:none}
+.userbar{display:none}body.live .userbar{display:flex;justify-content:flex-end;gap:12px;align-items:center;max-width:820px;margin:0 auto;padding:12px 18px 0;font-size:14px;color:var(--soft)}
+body.live.dk .userbar{color:#B9C7C8}.userbar button{background:none;border:0;font:inherit;text-decoration:underline;color:inherit;cursor:pointer}
+body.live .demo,body.live .head .clases{display:none!important}
+.logo{height:44px;width:auto;align-self:flex-start}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.clases{display:flex;gap:16px;align-items:flex-start;border:1px solid #F0B062;border-radius:22px;padding:20px 22px;color:#5A3A08;background:#FDF1E0}
+#login .clases{border:2px solid transparent;background:linear-gradient(#FDF1E0,#FDF1E0) padding-box,conic-gradient(from var(--ang),#F5D9A8 0deg,#F5D9A8 110deg,#EBA844 150deg,#D9861A 165deg,#EBA844 180deg,#F5D9A8 220deg,#F5D9A8 290deg,#EBA844 330deg,#D9861A 345deg,#EBA844 360deg) border-box;animation:borde 3.5s linear infinite,halo 3.5s ease-in-out infinite}
+@keyframes borde{to{--ang:360deg}}
+@keyframes halo{0%,100%{box-shadow:0 6px 20px rgba(240,176,98,.12)}50%{box-shadow:0 6px 24px rgba(240,176,98,.28)}}
+@media (prefers-reduced-motion:reduce){#login .clases{animation:none}}
+.clases .u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+body.showlogin #login{display:flex}body.showlogin main{display:none}
+.clases>span{font-size:30px;line-height:1;color:#E09A2E}.clases strong{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);text-transform:uppercase;line-height:1;margin-bottom:6px;color:#3D2705}.clases p{margin:0;line-height:1.6;font-size:16px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}.lcard label{font-weight:700;font-size:18px}.lcard .btn.main{margin-left:0}.lcard small{color:var(--soft);font-size:13px}.lmsg{color:var(--pinkInk);font-weight:600;font-size:14px;min-height:1em}
+.recl{margin:12px 0 0!important;color:var(--c-pru)!important;font-weight:600;font-size:15px!important}
+.hist{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--dkLine);border-radius:18px;padding:14px 16px}
+.hist strong{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dkMuted)}
+.hchips{display:flex;gap:8px;flex-wrap:wrap}.hchips button{font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.07);border:1px solid var(--dkLine);color:#fff;font-weight:700;font-size:14px}.hchips button small{font-weight:500;font-size:12px;color:var(--dkMuted)}.hchips button.on{border-color:var(--c-alc);background:rgba(63,211,204,.15)}
+.hold{margin:0;font-size:14px;color:#FFF3DC}.hold button{background:none;border:0;color:var(--c-pru);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3D2705;color:#fff;padding:14px 18px;border-radius:14px;font-size:15px;z-index:99;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.retorno{display:none;flex-direction:column;gap:14px;background:#fff;border:2px solid var(--aqua);border-radius:22px;padding:20px 22px}
+.retorno strong{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;text-transform:uppercase;display:block}
+.retorno span{color:var(--muted);line-height:1.5}
+.bk{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.bk .btn.main{margin-left:0}
+.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:sticky;top:0;z-index:3;background:rgba(255,255,255,.92);padding:10px 0;border-bottom:1px solid var(--line)}
+.prog span{font-size:12px;font-weight:600;color:var(--soft);display:flex;flex-direction:column;gap:6px}.prog span i{height:6px;border-radius:99px;background:var(--line)}
+.prog span.on{color:var(--aquaInk)}.prog span.on i{background:linear-gradient(90deg,#3FB2B0,#A89BC0)}.prog span.done i{background:var(--aqua)}
+@media(max-width:560px){.prog span b{display:none}}
+
+
+.stage{display:flex;flex-direction:column;gap:14px}
+.blk-h{display:flex;align-items:baseline;gap:14px;padding:12px 4px 0}.blk-h span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--aquaInk)}
+.blk-h h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(30px,4.5vw,42px);line-height:1;text-transform:uppercase;margin:0}
+.intro{margin:0 4px;color:var(--muted);line-height:1.6}
+.q{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ql{font-weight:600;font-size:16px;line-height:1.4}.help{font-size:13px;color:var(--soft);line-height:1.55}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(max-width:560px){.chips{grid-template-columns:1fr}}
+.chips button{text-align:left;min-height:46px;font:inherit;font-size:15px;border-radius:14px;padding:10px 16px;cursor:pointer;background:var(--field);border:1px solid var(--line2);color:var(--ink2)}
+.chips button.on{background:var(--aquaInk);border-color:var(--aquaInk);color:#fff;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:12px;padding:11px 14px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--aqua);outline-offset:1px}
+.unit{display:flex;align-items:center;gap:10px}.unit input{max-width:170px;font-size:20px;font-weight:600}.unit span{color:var(--soft);font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.btn{min-height:54px;border-radius:14px;font:inherit;font-weight:700;font-size:16px;padding:0 24px;cursor:pointer;border:0}
+.btn.main{background:var(--aqua);color:var(--dark);box-shadow:0 10px 30px rgba(34,191,185,.3);margin-left:auto}
+.btn.back{background:#fff;border:1px solid var(--line2);color:var(--ink2)}
+.ghost{align-self:flex-start;min-height:46px;font:inherit;font-weight:600;font-size:15px;border-radius:12px;padding:8px 18px;cursor:pointer;background:#fff;border:1px solid var(--line2);color:var(--aquaInk)}
+.link{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--aquaInk);text-decoration:underline;cursor:pointer;align-self:flex-start}
+.err{color:var(--pinkInk);font-size:14px;font-weight:600;min-height:1em}
+.cond{border-left:3px solid var(--pink);border-radius:0;padding-left:14px;display:flex;flex-direction:column;gap:8px}
+.prompt{white-space:pre-wrap;background:var(--field);border:1px solid var(--line2);color:var(--ink2);border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.6}
+.stepn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--aquaTint);color:var(--aquaInk);font-size:13px;font-weight:700;margin-right:8px}
+.folded{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--aquaTint);color:var(--aquaInk);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600}
+.tbl{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) 190px 104px 84px;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+.row.hd{background:none;border:0;padding:0 8px;font-size:12px;font-weight:600;color:var(--soft)}
+.row b{display:flex;align-items:center;justify-content:center;height:34px;border-radius:10px;background:var(--aquaTint);color:var(--aquaInk);font-family:'Barlow Condensed',sans-serif;font-size:18px}
+.row input,.row select{padding:9px 10px;font-size:15px}
+@media(max-width:680px){.row{grid-template-columns:34px 1fr 1fr}.row .t{grid-column:2/4}.row.hd{display:none}}
+
+
+/* ===== DESCUBRIMIENTO (fondo oscuro, estilo «wrapped») ===== */
+body{transition:background-color .6s ease}
+body.dk{background-color:#0E2A2E;background-image:radial-gradient(700px 520px at 8% 10%,rgba(34,191,185,.28),transparent 70%),radial-gradient(600px 480px at 92% 6%,rgba(229,139,176,.22),transparent 70%),radial-gradient(640px 520px at 55% 75%,rgba(240,176,98,.14),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,auto,auto,90px 90px,90px 90px;color:#F4F7F7}
+body.dk .head,body.dk #prog{display:none}
+:root{--c-alc:#3FD3CC;--c-vin:#F29BC1;--c-aut:#B9AAF2;--c-pru:#F5C26B;--dkMuted:#B9C7C8;--dkLine:rgba(255,255,255,.12);--dkCard:rgba(255,255,255,.06)}
+.res-wrap{display:flex;flex-direction:column;gap:18px}
+.dhead{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.dhead .eyebrow{color:var(--dkMuted)}
+.dhead h1{font-size:clamp(46px,8vw,84px);color:#fff}
+.dprog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:6px 0 4px}
+.dprog button{all:unset;cursor:default;display:flex;flex-direction:column;gap:8px;font-size:12.5px;font-weight:600;color:var(--dkMuted)}
+.dprog button i{height:7px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;position:relative;display:block}
+.dprog button i::before{content:'';position:absolute;inset:0;width:0;border-radius:99px;background:linear-gradient(90deg,#3FD3CC,#B9AAF2,#F29BC1);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.dprog button.done{cursor:pointer}.dprog button.done i::before{width:100%;background:var(--c-alc)}
+.dprog button.on{color:#fff}.dprog button.on i::before{width:100%}
+.dprog button.on i::after{content:'';position:absolute;top:-3px;bottom:-3px;width:38px;border-radius:99px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));animation:star 1.1s cubic-bezier(.2,.8,.2,1) both,twinkle 2.4s ease-in-out 1.1s infinite}
+@keyframes star{from{left:-30px}to{left:calc(100% - 30px)}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+.dprog button.gold b{color:var(--c-pru);text-shadow:0 0 14px rgba(245,194,107,.8);animation:glow 2.2s ease-in-out infinite}
+.dprog button.gold b::after{content:' ✦'}
+.dprog button.gold i{box-shadow:0 0 14px rgba(245,194,107,.55)}
+.dprog button.gold.on i::before{background:linear-gradient(90deg,#F5C26B,#F29BC1,#F5C26B)}
+@keyframes glow{0%,100%{text-shadow:0 0 8px rgba(245,194,107,.4)}50%{text-shadow:0 0 18px rgba(245,194,107,1)}}
+@media(max-width:560px){.dprog b{font-size:11px}}
+.slide{display:flex;flex-direction:column;gap:16px;animation:sIn .5s ease}
+.slide.out{animation:sOut .25s ease forwards}
+@keyframes sIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes sOut{to{opacity:0;transform:translateX(-30px)}}
+.card{background:var(--dkCard);border:1px solid var(--dkLine);border-radius:24px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;animation:in .5s ease;color:#F4F7F7}
+.card.hero{background:linear-gradient(135deg,rgba(63,211,204,.22),rgba(185,170,242,.14) 55%,rgba(242,155,193,.18));border:1px solid rgba(63,211,204,.45)}
+.card h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(30px,4.6vw,40px);text-transform:uppercase;margin:0;line-height:1;color:#fff}
+.card.hero h3{font-size:clamp(38px,6.4vw,62px)}
+.card p{margin:0;line-height:1.7;color:#DCE5E6;font-size:16.5px}
+.card strong{color:#fff}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#0E2A2E;background:var(--c-alc);border-radius:999px;padding:6px 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:rgba(255,255,255,.07);border:1px solid var(--dkLine);border-radius:16px;padding:14px 16px}.kpi small{display:block;font-size:12px;color:var(--dkMuted);margin-bottom:6px}.kpi strong{font-family:'Barlow Condensed',sans-serif;font-size:44px;line-height:1;color:#fff}
+.bars{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1fr);gap:9px 14px;align-items:center;font-size:14px;color:#E6EEEE}.bars .hd{font-size:12px;color:var(--dkMuted);font-weight:600}
+.bar{height:26px;background:rgba(255,255,255,.07);border-radius:9px;position:relative;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;border-radius:9px;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}.bar em{position:absolute;right:9px;top:4px;font-style:normal;font-size:13px;font-weight:700;color:#fff}
+@keyframes grow{from{width:0}}
+.f-alc{background:rgba(63,211,204,.2);color:var(--c-alc)}.f-vin{background:rgba(242,155,193,.2);color:var(--c-vin)}.f-aut{background:rgba(185,170,242,.2);color:var(--c-aut)}.f-pru{background:rgba(245,194,107,.2);color:var(--c-pru)}
+.bar i.f-alc{background:var(--c-alc)}.bar i.f-vin{background:var(--c-vin)}.bar i.f-aut{background:var(--c-aut)}.bar i.f-pru{background:var(--c-pru)}.bar i.f-gry{background:rgba(255,255,255,.35)}
+.intro2{font-size:15px!important;color:#C9D6D7!important;border-bottom:1px solid var(--dkLine);padding-bottom:14px}
+.porq{background:rgba(255,255,255,.07);border-left:3px solid var(--c-alc);border-radius:0 14px 14px 0;padding:12px 16px;display:flex;flex-direction:column;gap:4px}.porq b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-alc)}.porq p{font-size:16px!important;color:#fff!important}
+.plan{background:rgba(245,194,107,.14);border:1px solid rgba(245,194,107,.6);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.plan .big{flex:none;min-width:84px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:46px;line-height:1;color:var(--c-pru);white-space:nowrap}
+.plan p{color:#FFF3DC!important;font-size:16px!important}
+.small{font-size:14px!important;color:var(--dkMuted)!important}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.st{border-radius:16px;padding:12px;font-size:15px;font-weight:700;display:flex;flex-direction:column;gap:3px}.st small{font-weight:500;font-size:12px;opacity:.9}
+.route .st{animation:pop .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*280ms);min-height:92px}
+.route .st small:first-child{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;opacity:.95}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(14px)}to{opacity:1;transform:none}}
+.weeks{display:flex;flex-direction:column;gap:9px}.wk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;animation:in .6s ease both;animation-delay:calc(var(--i)*350ms)}.wk b{width:88px;font-size:13px;color:var(--dkMuted)}.wk span{font-size:13px;font-weight:700;border-radius:10px;padding:7px 11px}
+.bi{border:1px solid var(--dkLine);background:rgba(255,255,255,.05);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.bi strong{font-size:16px}.bi small{color:var(--dkMuted)}
+.why{font-size:13.5px;color:#DCE5E6;margin-top:6px}
+.adj{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--dkLine);background:rgba(255,255,255,.05);border-radius:18px;padding:16px 18px;animation:in .5s ease both;animation-delay:calc(var(--i)*140ms)}
+.adj.ok{border-color:rgba(63,211,204,.5);background:rgba(63,211,204,.08)}
+.adj .ic{width:72px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07)}
+.adj .ic svg{width:40px;height:40px}
+.adj .ic .n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:38px;color:var(--c-alc)}
+.adj p{font-size:15.5px!important}
+.adj h4{margin:0 0 4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dkMuted)}
+@media(max-width:560px){.adj{grid-template-columns:1fr}}
+/* formatos */
+.reveal{text-align:center;align-items:center;background:linear-gradient(135deg,rgba(245,194,107,.22),rgba(242,155,193,.16) 50%,rgba(63,211,204,.2));border:1px solid rgba(245,194,107,.55)}
+.reveal .nums{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.reveal .nums div{display:flex;flex-direction:column;align-items:center}
+.reveal .nums strong{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(64px,11vw,110px);line-height:.9;background:linear-gradient(90deg,#3FD3CC,#B9AAF2,#F29BC1,#F5C26B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reveal .nums span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#FFF3DC;font-weight:700}
+.reveal p{max-width:600px}
+.dl{display:flex;gap:10px;flex-wrap:wrap}.dlb.aq{background:var(--c-alc);color:#06292B;border-color:var(--c-alc);animation:aqglow 2.6s ease-in-out infinite}@keyframes aqglow{0%,100%{box-shadow:0 0 10px rgba(63,211,204,.35)}50%{box-shadow:0 0 24px 4px rgba(63,211,204,.6)}}.dl.ctr{justify-content:center}.dlend{padding:6px 0 4px}
+.dlb{min-height:50px;border-radius:14px;font:inherit;font-weight:700;font-size:15px;padding:0 20px;cursor:pointer;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;display:inline-flex;align-items:center;gap:8px}
+.dlb.pri{background:var(--c-pru);color:#2A1D05;border-color:var(--c-pru)}
+.look{background:rgba(255,255,255,.06);border:1px solid var(--dkLine);border-radius:16px;padding:16px 20px;font-size:15px;line-height:1.6;color:#DCE5E6}.look ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}.look b{color:#fff}
+.fx{border-radius:22px;overflow:hidden;border:1px solid var(--dkLine);background:rgba(255,255,255,.04);animation:in .5s ease both;animation-delay:calc(var(--i)*120ms)}
+.fx summary{cursor:pointer;list-style:none;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}.fx summary::-webkit-details-marker{display:none}
+.fx summary .fn{grid-column:1;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(32px,5vw,44px);text-transform:uppercase;line-height:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fx summary .fd{grid-column:1;font-size:15px;color:#E6EEEE}
+.fx summary .chev{grid-row:1/3;grid-column:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;transition:transform .3s;font-size:18px}
+.fx[open] summary .chev{transform:rotate(180deg)}
+.fx.k-alc summary{background:linear-gradient(90deg,rgba(63,211,204,.28),rgba(63,211,204,.06))}.fx.k-alc .fn{color:var(--c-alc)}
+.fx.k-vin summary{background:linear-gradient(90deg,rgba(242,155,193,.28),rgba(242,155,193,.06))}.fx.k-vin .fn{color:var(--c-vin)}
+.fx.k-aut summary{background:linear-gradient(90deg,rgba(185,170,242,.28),rgba(185,170,242,.06))}.fx.k-aut .fn{color:var(--c-aut)}
+.fx.k-pru summary{background:linear-gradient(90deg,rgba(245,194,107,.28),rgba(245,194,107,.06))}.fx.k-pru .fn{color:var(--c-pru)}
+.pri{font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--c-pru);color:#2A1D05;border-radius:999px;padding:5px 12px;box-shadow:0 0 16px rgba(245,194,107,.55)}
+.fbody{padding:18px 22px 24px;display:flex;flex-direction:column;gap:22px}
+.fobj{display:flex;flex-direction:column;gap:10px}.fobj strong{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-pru)}
+.fnav{display:flex;flex-wrap:wrap;gap:8px}
+.fnav a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:9px 16px;border:1px solid var(--dkLine);background:rgba(255,255,255,.06);color:#fff}
+.fnav a span{font-weight:700;opacity:.7}
+.fnav a.k-alc{border-color:rgba(63,211,204,.5)}.fnav a.k-vin{border-color:rgba(242,155,193,.5)}.fnav a.k-aut{border-color:rgba(185,170,242,.5)}.fnav a.k-pru{border-color:rgba(245,194,107,.5)}
+.fg h4{margin:0 0 10px;font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border-radius:12px}
+.k-alc .fg h4{background:rgba(63,211,204,.18);color:var(--c-alc)}.k-vin .fg h4{background:rgba(242,155,193,.18);color:var(--c-vin)}.k-aut .fg h4{background:rgba(185,170,242,.18);color:var(--c-aut)}.k-pru .fg h4{background:rgba(245,194,107,.18);color:var(--c-pru)}
+.rowsF{display:flex;flex-direction:column;gap:8px}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,.06);border:1px solid var(--dkLine);border-radius:14px;padding:12px 14px}
+.fr .nm{font-weight:600;font-size:16px;color:#fff}
+.card .fnote{font-size:14px;color:var(--dkMuted);margin:10px 4px 0;line-height:1.5}
+.vids{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.vb{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;text-decoration:none;border-radius:12px;padding:7px 14px 6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;min-width:110px;transition:transform .15s,background .2s}
+.vb b{font-size:14px;font-weight:700}.vb small{font-size:12px;color:#DCE5E6;font-weight:500}
+.k-alc .vb b{color:var(--c-alc)}.k-vin .vb b{color:var(--c-vin)}.k-aut .vb b{color:var(--c-aut)}.k-pru .vb b{color:var(--c-pru)}
+.vb:hover{transform:translateY(-2px);background:rgba(255,255,255,.24)}
+.vb.seen{background:rgba(255,255,255,.05);border-style:dashed}.vb.seen b{color:var(--dkMuted)!important}.vb.seen b::after{content:' · visto';font-weight:500}
+@media(max-width:640px){.vids{justify-content:flex-start}}
+.close{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28px!important;text-transform:uppercase;color:#fff!important;text-align:center}
+.dnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px}
+body.dk .btn.back{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff}
+body.dk .btn.main{background:var(--c-alc);color:#06292B;box-shadow:0 10px 30px rgba(63,211,204,.35)}
+.btn.gold{background:var(--c-pru)!important;color:#2A1D05!important;box-shadow:0 10px 30px rgba(245,194,107,.35)!important}
+.minor{background:none;border:0;color:var(--dkMuted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;align-self:flex-start;padding:0}
+@media(max-width:600px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.bars{grid-template-columns:110px 1fr 1fr}.plan{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.route .st,.wk,.adj,.fx,.bar i,.slide{animation:none!important}}
+.esc{margin-top:14px;display:flex;flex-direction:column;gap:4px}.esc h4{margin:10px 0 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}.esc p{margin:2px 0 0}.kpi .cmp{display:block;font-style:normal;font-size:12px;opacity:.7;margin-top:4px}.sk .ej{display:block;font-size:12.5px;opacity:.75;margin-top:4px}.wr .wc{display:flex;align-items:center}</style>
+</head>
+<body>
+<style>
+:root{--c-pas:#8EE0A0}
+.f-pas{background:rgba(142,224,160,.2);color:var(--c-pas)}.f-gry{background:rgba(255,255,255,.12);color:#DCE5E6}
+.bar i.f-pas{background:var(--c-pas)}
+.hrow{display:grid;grid-template-columns:96px 52px minmax(0,1fr) 150px 84px 128px 84px 84px 84px 70px;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+.hrow.hd{background:none;border:0;padding:0 8px;font-size:11.5px;font-weight:600;color:var(--soft)}
+.hrow input,.hrow select{padding:8px 8px;font-size:14px}
+.tblw{overflow-x:auto}.tblw .tbl{min-width:1200px}
+.wt{display:flex;flex-direction:column;gap:8px;margin-top:14px}.wr{display:grid;grid-template-columns:92px 1fr;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.05);animation:pop .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*180ms)}.wr .wd{padding:10px;display:flex;flex-direction:column;justify-content:center;gap:2px}.wr .wd b{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;text-transform:uppercase;line-height:1}.wr .wd span{font-size:11px;font-weight:700;opacity:.85;line-height:1.2}.wr .wc{padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.35}.wr .wc strong{font-size:14.5px}.wr .wc em{font-style:normal;opacity:.6;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:12.5px}.flow span{background:rgba(255,255,255,.08);border-radius:999px;padding:4px 10px}.flow i{font-style:normal;opacity:.5}.pre{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);font-size:13px}.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.day{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px;min-height:118px;animation:pop .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*220ms)}
+.day b{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;text-transform:uppercase}
+.day span{font-size:14px;font-weight:700}.day small{font-size:12.5px;opacity:.92;line-height:1.4}.day .ex{margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,0,0,.15);font-size:12px;line-height:1.4}.day .ex i{font-style:normal;font-weight:700;display:block;opacity:.75;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:640px){.days{grid-template-columns:1fr 1fr}}
+.mix{display:flex;flex-direction:column;gap:8px}
+.mrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;color:#E6EEEE}
+.mrow.me{font-weight:700;color:#fff}.mrow.me .mb{outline:2px solid #fff;outline-offset:2px}
+.mb{display:flex;height:26px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.06)}
+.mb i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:#DCE5E6}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.sk{border:1px solid var(--dkLine);background:rgba(255,255,255,.05);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.sk strong{font-size:16px}.sk span{font-size:14px;color:#DCE5E6;line-height:1.55}
+.chk{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}.chk li{display:block;position:relative;padding-left:24px;line-height:1.55;color:#DCE5E6;font-size:15.5px}.chk li::before{content:'✦';color:var(--c-pru);position:absolute;left:0;top:0}
+.nolist li::before{content:'✕';color:var(--c-vin)}
+@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+</style>
+
+<section id="login"><img class="logo" src="../logo-afd.png" alt="Academia de Fisioterapia Digital" onerror="this.remove()">
+<div class="ltop"><div class="eyebrow">Historias de Instagram</div>
+<h1 class="display">Tus <span class="grad">historias</span></h1>
+<p class="sub">Descubre qué le falta a tus historias <span class="mark">y cómo organizar tu semana</span></p>
+</div>
+<div class="lgrid"><div class="lleft">
+<p class="ltxt">Con los datos de tus historias del último mes vas a ver cuánta de tu audiencia te mira, si te responden y si tus historias llevan a algún sitio. Al final tendrás tu semana, tu balance y por dónde empezar.</p>
+<div class="clases"><span>✦</span><div><strong>Antes de empezar: mira las clases</strong><p>Esta herramienta es la continuación de las clases de historias que tienes en la plataforma. Sin ellas, es normal que no sepas interpretar tu resultado. <b class="u">Si todavía no las has visto, empieza por ahí.</b></p></div></div>
+<div class="funcs"><div class="fdots"><i style="background:#F29BC1"></i><i style="background:#3FD3CC"></i><i style="background:#B9AAF2"></i><i style="background:#F5C26B"></i></div><p>Cada día de historias tiene una función: <b>que quieran seguir mirándote, que participen, que vean por qué sabes de esto, que vean que funciona o que sepan qué hacer ahora.</b></p></div>
+</div>
+<div class="ldark"><div class="lpill"><i></i>Tus historias</div><h2>Tus historias, en 10 minutos</h2><p class="lead"><b>Entra con tu email</b> y analiza tu último mes.</p><div class="lsep"></div>
+<form id="login-form"><label for="login-email">Correo electrónico</label><input id="login-email" type="email" autocomplete="email" required placeholder="tu@email.com"><button class="btn main" type="submit">Entrar</button><span class="lnote">Usa el email con el que te diste de alta en el programa.</span></form>
+<span id="login-msg" class="lmsg"></span>
+<div class="lfoot"><span>●</span> Unos 10 minutos · Se guarda solo · Repítelo cada mes</div></div>
+</div></section>
+<div class="userbar"><span id="saveSt"></span><span id="hola"></span><button id="logout" type="button">Salir</button></div>
+<main>
+<div class="head">
+<div class="eyebrow">Historias de Instagram</div>
+<h1 class="display">Tus <span class="grad">historias</span></h1>
+<p class="sub">Mira tu último mes con datos y descubre <span class="mark">qué le falta a tu semana</span></p>
+<p>Cuatro pasos cortos. Al final tendrás tu escenario, tu semana con su balance y por dónde empezar.</p>
+<div class="clases"><span>✦</span><div><strong>Antes de empezar: mira las clases</strong><p>Esta herramienta es la continuación de las clases de historias que tienes en la plataforma. Sin ellas, es normal que no sepas interpretar tu resultado. <b class="u">Si todavía no las has visto, empieza por ahí.</b></p></div></div>
+<div class="demo">Vista previa: puedes rellenarlo tú o cargar el caso de ejemplo de Marta (inventado). <button id="demo">Cargar a Marta</button><button id="demoR">Ir directo al resultado ✦</button><button id="demoL">Ver la pantalla de entrada</button></div>
+<div class="retorno" id="back"><div><strong>Ya tienes tu plan</strong><span>Vuelve a él cuando quieras, o repite el test cada mes con tus datos nuevos.</span></div><div class="bk"><button class="btn main" id="goR">Ver mi plan ✦</button><button class="btn back" id="redo">Repetir el test</button></div></div>
+</div>
+<div class="prog" id="prog"><span><i></i><b>01 · Tu cuenta</b></span><span><i></i><b>02 · Tus historias</b></span><span><i></i><b>03 · Tu forma</b></span><span><i></i><b>04 · Tus recursos</b></span><span><i></i><b>Tu plan</b></span></div>
+
+<section class="stage" data-s="0">
+<div class="blk-h"><span>01</span><h2>Tu cuenta</h2></div>
+<p class="intro">Si ya hiciste el test de reels, esto viene relleno: solo confirma o corrige.</p>
+<div class="q"><div class="ql">¿Cuál es tu cuenta de Instagram?</div><input id="arroba" placeholder="@tucuenta"></div>
+<div class="q"><div class="ql">¿Cuántos seguidores tienes hoy?</div><div class="unit"><input id="seg" type="number" min="0" inputmode="numeric"><span>seguidores</span></div></div>
+<div class="q"><div class="ql">¿Qué te salió en el test de reels?</div><div class="help">Si no lo has hecho, marca «No lo he hecho».</div><div class="chips" data-k="reels"><button data-v="crecer">Crecer</button><button data-v="comunidad">Comunidad</button><button data-v="interes">Interés por el servicio</button><button data-v="no">No lo he hecho</button></div></div>
+<div class="q"><div class="ql">Quienes te responden e interactúan contigo, ¿son sobre todo…?</div><div class="chips" data-k="aud"><button data-v="pac">Posibles pacientes</button><button data-v="col">Compañeros de profesión</button><button data-v="cir">Mi círculo (familia, amigos)</button><button data-v="nada">Casi nadie me responde</button></div></div>
+<div class="err" data-err></div>
+<div class="nav"><button class="btn main" data-next>Siguiente</button></div>
+</section>
+
+<section class="stage" data-s="1">
+<div class="blk-h"><span>02</span><h2>Tus historias del último mes</h2></div>
+<p class="intro">Vamos a traer tus datos sin que tengas que apuntar nada.</p>
+<div class="q" id="pA"><div class="ql"><span class="stepn">1</span>Copia esta instrucción y pégala en un chat de Claude con Claude en Chrome conectado</div>
+<div class="help">Necesitas tener abierta tu cuenta de Instagram y Meta Business Suite en Chrome. Si no tienes Business Suite, mira el vídeo «Saca tus datos».</div>
+<div class="prompt" id="prompt"></div>
+<button class="ghost" id="copy">Copiar instrucción</button>
+<button class="link" id="manual">Prefiero rellenar la tabla a mano</button></div>
+<div class="q" id="pB"><div class="ql"><span class="stepn">2</span>Pega aquí, de una vez, las líneas que te ha devuelto Claude</div>
+<textarea id="paste" rows="7" placeholder="2026-12-01 | 4 | Lo que me dijo una paciente sobre su silla | Criterio | sí | encuesta | 210 | 160 | 6 | 0"></textarea>
+<button class="ghost" id="fill">Rellenar tabla</button></div>
+<div class="folded" id="fold"><span>Datos cargados desde tu chat con Claude</span><button class="link" id="unfold">Volver a pegar</button></div>
+<div class="q" id="pC"><div class="ql"><span class="stepn">3</span>Revisa la tabla y corrige lo que no cuadre</div>
+<div class="help">Fíjate sobre todo en la función de cada día y en si sales tú. Es lo que Claude puede leer peor.</div>
+<div class="tblw"><div class="tbl" id="tbl"></div></div><button class="link" id="addRow">+ Añadir un día</button></div>
+<div class="err" data-err></div>
+<div class="nav"><button class="btn back" data-back>Atrás</button><button class="btn main" data-next>Siguiente</button></div>
+</section>
+
+<section class="stage" data-s="2">
+<div class="blk-h"><span>03</span><h2>Tu forma de hacer historias</h2></div>
+<p class="intro">Cómo las preparas y qué te cuesta.</p>
+<div class="q"><div class="ql">¿Cuándo haces tus historias?</div><div class="chips" data-k="cuando"><button data-v="momento">En el momento</button><button data-v="algunas">Preparo algunas</button><button data-v="todas">Las planifico todas</button></div></div>
+<div class="q"><div class="ql">¿Qué te cuesta más?</div><div class="chips" data-k="cuesta"><button data-v="contar">Saber qué contar</button><button data-v="camara">Salir a cámara</button><button data-v="pedir">Pedir algo</button><button data-v="ritmo">Mantener el ritmo</button></div></div>
+<div class="q"><div class="ql">¿Qué te sale natural contar?</div><div class="help">Puedes marcar varias.</div><div class="chips multi" data-k="natural"><button data-v="dia">Mi día a día</button><button data-v="consejos">Consejos</button><button data-v="opiniones">Opiniones</button><button data-v="casos">Casos</button><button data-v="servicio">Mi servicio por dentro</button><button data-v="preguntas">Preguntas a mi audiencia</button></div></div>
+<div class="q"><div class="ql">¿Y qué evitas contar?</div><div class="help">Puedes marcar varias.</div><div class="chips multi" data-k="evito"><button data-v="dia">Mi día a día</button><button data-v="consejos">Consejos</button><button data-v="opiniones">Opiniones</button><button data-v="casos">Casos</button><button data-v="servicio">Mi servicio por dentro</button><button data-v="preguntas">Preguntas a mi audiencia</button></div></div>
+<div class="err" data-err></div>
+<div class="nav"><button class="btn back" data-back>Atrás</button><button class="btn main" data-next>Siguiente</button></div>
+</section>
+
+<section class="stage" data-s="3">
+<div class="blk-h"><span>04</span><h2>Tus recursos</h2></div>
+<p class="intro">A dónde llevan tus historias cuando pides algo.</p>
+<div class="q"><div class="ql">¿Qué recursos tienes activos y a dónde lleva cada uno?</div><div class="help">Uno por línea. Por ejemplo: «Test de dolor lumbar · enlace en historias».</div><textarea id="recs" rows="4"></textarea></div>
+<div class="q"><div class="ql">¿Cómo llegan tus recursos a la persona?</div><div class="chips" data-k="via"><button data-v="clave">Palabra clave</button><button data-v="enlace">Enlace</button><button data-v="dm">Mensaje directo</button><button data-v="varias">Varias formas a la vez</button></div></div>
+<div class="q"><div class="ql">¿Cuántas palabras clave distintas usas ahora mismo?</div><div class="unit"><input id="claves" type="number" min="0" inputmode="numeric"><span>palabras clave</span></div></div>
+<div class="q"><div class="ql">En el último mes, ¿cuántas personas te pidieron un recurso?</div><div class="unit"><input id="ped" type="number" min="0" inputmode="numeric"><span>personas</span></div>
+<div class="cond" id="pedC"><div class="ql">¿Cuántas acabaron hablando contigo de tu servicio?</div><div class="unit"><input id="conv" type="number" min="0" inputmode="numeric"><span>personas</span></div></div></div>
+<div class="err" data-err></div>
+<div class="nav"><button class="btn back" data-back>Atrás</button><button class="btn main" data-next>Ver mi plan</button></div>
+</section>
+
+<section class="stage" data-s="4">
+<div class="res-wrap">
+<div class="dhead"><div class="eyebrow">Tus historias</div><h1 class="display">Tu <span class="grad">plan</span></h1></div>
+<div id="hist"></div>
+<div class="dprog" id="dprog"></div>
+<div id="res"></div>
+<div class="nav"><button class="btn back" id="prev">←</button><button class="btn main" id="more">Siguiente</button></div>
+<button class="link" id="redo2" style="color:#B9C7C8">Repetir el test</button>
+</div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('es-ES');
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const st={reels:null,aud:null,cuando:null,cuesta:null,natural:[],evito:[],via:null};
+/* ===== funciones ===== */
+const F={cri:['Criterio','f-vin','#F29BC1','Que quieran seguir mirándote'],con:['Conversación','f-alc','#3FD3CC','Que participen'],aut:['Autoridad','f-aut','#B9AAF2','Que vean por qué sabes de esto'],pru:['Prueba','f-pru','#F5C26B','Que vean que funciona'],pas:['Paso','f-pas','#8EE0A0','Que sepan qué hacer ahora'],sin:['Sin función clara','f-gry','rgba(255,255,255,.35)','Día a día sin mensaje']};
+const FK=['cri','con','aut','pru','pas'];
+const fKey=t=>{const k=norm(t);if(k.startsWith('crit'))return'cri';if(k.startsWith('conv'))return'con';if(k.startsWith('auto'))return'aut';if(k.startsWith('prue'))return'pru';if(k.startsWith('paso'))return'pas';return'sin'};
+const INTER={encuesta:'Encuesta',pregunta:'Pregunta',enlace:'Enlace',otra:'Otra',ninguna:'Ninguna'};
+const iKey=t=>{const k=norm(t);return Object.keys(INTER).find(x=>k.startsWith(x.slice(0,4)))||'ninguna'};
+/* ===== instrucción para Claude ===== */
+const PROMPT=`Abre en Chrome esta página de Instagram, con la sesión de mi cuenta profesional: instagram.com/accounts/insights/content/?media_type=stories&timeframe=30&sort_by=newest
+
+Antes de empezar, comprueba dos cosas:
+1. Que la cuenta que tiene la sesión abierta es la mía (la que uso para mi negocio). Si es otra, para y dímelo.
+2. Que aparecen historias. Si pone que no hay historias en ese periodo, cambia el periodo a los últimos 90 días y quédate con los 30 días más recientes que tengan historias. Si tampoco hay, para y dímelo.
+
+Abre las historias una a una (cada una tiene su página de estadísticas) y apunta de cada una la fecha, de qué va, «Espectadores», «Respuestas», las interacciones y los toques en enlaces. Agrúpalas por día.
+
+Devuélveme una línea por cada día con historias, con este formato exacto:
+fecha | nº de historias | qué cuento en una frase | función | ¿salgo yo? | interacción | espectadores de la primera | espectadores de la última | respuestas e interacciones | clics en enlaces
+
+Para la función, elige una sola por día:
+- Criterio: mi día a día o algo que me ha pasado, y lo que pienso de ello. Salgo yo.
+- Conversación: el día gira en torno a que la gente participe (encuesta, pregunta, debate).
+- Autoridad: explico algo, desmonto un mito o cuento qué pasa con un problema.
+- Prueba: un caso, un proceso, un mensaje de un paciente o mi servicio por dentro.
+- Paso: invito a algo concreto (un recurso, un vídeo, que me escriban).
+- Sin función clara: cosas sueltas del día a día sin ningún mensaje.
+
+¿Salgo yo?: «sí» si en alguna historia del día se ve mi cara, se oye mi voz o se me ve trabajando; si no, «no».
+Interacción: encuesta, pregunta, enlace, otra o ninguna.
+Escribe la fecha como AAAA-MM-DD.
+
+Muy importante: un 0 solo si Instagram muestra un 0. Si un dato no aparece, escribe «sin dato», nunca 0. Al terminar, debajo de las líneas, dime en una frase qué datos no has podido sacar y de qué días.`;
+const PROMPT_SEMANA=`Vas a ayudarme a organizar mis historias de Instagram de la semana. Yo te traigo una semilla (una anécdota, una duda de un paciente, una idea o una referencia que he visto) y tú me ayudas a orientarla en cada día de mi semana, según su función. No me escribes los textos: me das el enfoque y el punto central de cada historia, y yo los cuento con mis palabras.
+
+## Tu papel
+Eres mi compañero de estrategia de contenido. Conoces cómo funcionan las historias de Instagram, entiendes la parte emocional y persuasiva de cada función y sabes llevar una misma idea a ángulos distintos. Tu trabajo es ayudarme a encontrar lo que yo ya tengo que contar y darle orden y dirección durante la semana. Decides con criterio, propones y validas conmigo; no das nada por hecho.
+
+Cuando tengas que decidir:
+- Ante dos ángulos válidos, elige el que más ayude a que la persona se reconozca en el problema.
+- Ante dos formatos válidos, elige el que me cueste menos producir según lo que me cuesta y lo que evito.
+- Si la semilla no da para todos los días de mi semana, dímelo y pídeme una segunda semilla en lugar de forzarla.
+
+## De dónde viene esto
+He hecho un test de historias de la Academia de Fisioterapia Digital. Analizó mis historias del último mes y me dio una prioridad, una dosis de días y una semana con una función para cada día. La idea es dejar de improvisar cada día: un tema por semana, contado desde ángulos distintos, para que subir historias me cueste menos y quien me sigue enganche con lo que cuento.
+
+## Lo que sabes de mí (sale de mi test)
+- Mi prioridad este mes: {PRIORIDAD}
+- Por qué es mi prioridad (así me lo explicó el test): {POR_QUE}
+- Mi situación (así me lo explicó el test): {PERFIL}
+- Lo que más me cuesta: {CUESTA}
+- Lo que me sale natural contar: {NATURAL}
+- Lo que evito contar: {EVITO}
+- Salgo en {YO} de mis {DIAS} días con historias
+- Lo que ya me funciona (mis días con más respuestas): {MEJORES_DIAS}
+- Lo que me toca ajustar: {AJUSTES}
+- Mis recursos y cómo se piden: {RECURSOS}
+
+Si te adjunto mi plan (.md), úsalo para completar esto. Si falta algún dato que necesites, pregúntamelo. Si no lo sé, propónme una opción a partir de lo que sí sabes y valídala conmigo antes de usarla. Nunca inventes datos sobre mí, mis pacientes, mis casos ni mis resultados.
+
+## Lo que hay en mi proyecto
+Antes de empezar, revisa los documentos y la información de este proyecto: mi contexto, mi paciente ideal, mi guía de voz, mis valores, mi servicio, mis recursos y cualquier trabajo anterior de la Academia. Dime en dos líneas qué has encontrado y qué vas a usar.
+- Usa mi guía de voz para orientar el tono de las ideas y el punto central de cada historia.
+- Usa mi paciente ideal para elegir ángulos en los que se reconozca: sus frases, sus situaciones, lo que le preocupa.
+- Usa mi servicio y mis recursos para el día de Paso.
+Si algo de esto no está o se contradice con lo que me dio el test, pregúntame antes de usarlo. Valida conmigo cualquier dato sobre mí, mi paciente o mi servicio que no hayas sacado de un documento o de algo que te haya dicho yo.
+
+## Mi semana
+Mi dosis: {DOSIS} días a la semana, de 3 a 5 historias por día.
+{SEMANA}
+
+La proporción de funciones de mi semana responde a mi prioridad. Respétala: si mi prioridad es que me vean, pesa más el Criterio; si es abrir conversación, la Conversación; si es dar un siguiente paso, el Paso. En las semanas 2 y 4 del mes, el miércoles es de Prueba si mi semana lo indica.
+
+## Cómo funcionan las historias
+Las historias son el formato más cercano de Instagram: quien las ve ya me sigue y entra porque le interesa la persona, no solo el tema. Funcionan por relación y emoción antes que por información. Una historia engancha cuando la persona se reconoce en lo que cuento, siente curiosidad por lo que viene después o siente que le hablo a ella. Un consejo suelto se olvida; algo que le pasó a alguien, contado con lo que yo pienso, se recuerda.
+
+La persona que me ve suele tener un problema que lleva tiempo arrastrando, mucha información a medias y cierta desconfianza. No necesita más datos: necesita sentirse entendida, ver que tiene salida y saber qué paso dar. Cada función de la semana mueve una parte de ese camino, y juntas la llevan de mirar a pedir ayuda.
+
+## Las funciones
+
+### Criterio
+- Para qué sirve: que me conozcan por cómo pienso y cómo vivo mi trabajo. Es la base de la confianza: antes de fiarse de lo que sé, la gente se fía de quién soy.
+- Qué tiene que sentir quien la ve: «esta persona es real, piensa como yo o me hace pensar». Cercanía y ganas de seguir viendo.
+- Qué la hace funcionar: salgo yo (cara, voz o trabajando); parto de algo concreto que me ha pasado; doy mi opinión sin miedo a mojarme; termino con una pregunta que invite a opinar.
+- Cuidado con: convertirlo en un diario sin mensaje, o en una opinión sin nada mío detrás.
+
+### Conversación
+- Para qué sirve: que mi comunidad participe y pase de mirar a responder. Cada respuesta me da sus palabras, sus preocupaciones y su nivel de interés.
+- Qué tiene que sentir quien la ve: que su opinión cuenta y que responder es fácil, casi un juego.
+- Qué la hace funcionar: preguntas que se contestan en un segundo (dos opciones, sí o no); situaciones en las que se reconozca; que me vean preguntar a mí; responder después a lo que votaron, para que vean que les escucho.
+- Cuidado con: preguntas abiertas y difíciles, preguntas técnicas, o preguntar sin hacer nada con las respuestas.
+
+### Autoridad
+- Para qué sirve: que vean por qué sé de esto. Ordeno lo que la persona sabe a medias y le doy una forma nueva de entender su problema.
+- Qué tiene que sentir quien la ve: «esto nunca me lo habían explicado así», alivio y claridad. Que el problema tiene lógica y, por tanto, salida.
+- Qué la hace funcionar: partir de una frase o creencia real de mis pacientes; explicarlo en su lenguaje, no en el técnico; conectarlo con su día a día; una sola idea por secuencia.
+- Cuidado con: sonar a clase o a manual, llenarlo de tecnicismos, o señalar a otros profesionales. Se puede decir «quizá nunca lo habías entendido así», nunca «te lo explicaron mal».
+
+### Prueba
+- Para qué sirve: que vean que lo que hago funciona en personas como ellos. Es lo que convierte el interés en confianza para dar el paso.
+- Qué tiene que sentir quien la ve: «si a esa persona le ha funcionado, a mí también puede» y esperanza en concreto, no en abstracto.
+- Qué la hace funcionar: el antes y el después en la vida de la persona (qué puede hacer hoy que antes no), no solo en síntomas; detalles reales; mi trabajo por dentro para que imagine cómo sería conmigo. Siempre con consentimiento y sin datos que identifiquen.
+- Cuidado con: presumir de resultados o prometerlos.
+
+### Paso
+- Para qué sirve: que sepan qué hacer ahora para avanzar con su problema con mi ayuda: un recurso, un vídeo o contarme su caso. Es lo que abre la puerta a conversaciones, llamadas y pacientes.
+- Qué tiene que sentir quien la ve: que el paso es fácil, útil y llega en el momento justo, como continuación natural de lo que hemos hablado en la semana.
+- Qué la hace funcionar: llegar después de haber hablado del tema; una sola acción y un solo camino (una palabra, un enlace); decir qué va a conseguir con ese paso; que sea pequeño.
+- Cuidado con: pedir sin haber preparado el tema, dar varias opciones a la vez o que suene a anuncio.
+
+## Modelos de referencia por función
+{MODELOS}
+
+## Cómo trabajamos
+1. Pregúntame cómo fue mi semana anterior, si la hubo: qué día tuvo más respuestas y qué noté. Úsalo para orientar esta semana. Si es mi primera semana, sáltatelo.
+2. Pídeme mi semilla de la semana: una anécdota, una duda o frase de un paciente, una idea que tengo o una referencia que he visto. Si no tengo ninguna, hazme una sola pregunta para encontrarla: qué me han preguntado, contado o repetido mis pacientes estos días.
+3. A partir de la semilla, propónme el tema de la semana en una frase y valídalo conmigo.
+4. Hazme como mucho 3 preguntas para completar el material que necesitan los días de mi semana (por ejemplo, lo que pienso yo, un caso que pueda contar o qué recurso tengo relacionado). Una pregunta cada vez.
+5. Oriéntame la semana. Para cada día:
+   - La función y el modelo que mejor encaja con la semilla.
+   - Cómo se cuenta la semilla desde el ángulo de ese día, en una o dos frases.
+   - Para cada historia (entre 3 y 5): su punto central en una idea, qué se ve y qué elementos aprovechar (encuesta, caja de preguntas, enlace, texto en pantalla, material que ya tenga grabado, la forma de mis mejores días).
+   - Cómo conecta con el día siguiente.
+6. Cierra con la proporción de la semana: cuántos días de cada función y por qué encaja con mi prioridad.
+7. Antes de entregármelo, revisa el plan en dos niveles y dime qué has ajustado:
+   - Estructura: ¿salgo yo cada día?, ¿la primera historia de cada día se entiende sola?, ¿cada día pide una sola cosa?
+   - Emoción: ¿qué sentirá quien vea cada día? ¿La semana le lleva de mirar a reconocerse, a participar y a pedir ayuda, o se queda en información? Si algún día se queda frío, propón cómo acercarlo a la persona.
+8. Pregúntame si quiero ajustar algo (otro modelo para un día, otro ángulo, más o menos historias) y si quiero ideas de arranque para la primera historia de cada día. Solo si digo que sí, dámelas como idea, para que las diga a mi manera.
+
+## Reglas
+- No escribas guiones ni textos completos: el objetivo es que yo cuente las historias con mi voz. Tu trabajo es el enfoque, el orden y el punto central.
+- Todo gira en torno al tema de la semana: no me propongas temas nuevos.
+- Apóyate en lo que ya me funciona y ten en cuenta lo que me toca ajustar y lo que me cuesta. Propón el cambio más pequeño posible. Si algo que evito es justo lo que necesita un día, ofréceme una forma más cómoda de hacerlo, sin forzarme.
+- Si me cuesta responder o no tengo material, no me frenes: propónme dos opciones concretas a partir de la semilla, deja que yo elija o corrija y seguimos con lo que yo valide.
+- Recursos para el día de Paso: antes de proponerlo, comprueba qué recursos tengo de verdad (mi proyecto, mi test o lo que yo te diga). Nunca propongas un recurso que no tengo.
+  · Si el modelo necesita más recursos de los que tengo (por ejemplo, uno por cada grupo de una encuesta), adáptalo: un mismo recurso para todos, con el enfoque de cada grupo en la historia que lo presenta.
+  · Si no tengo ningún recurso relacionado, usa un paso más suave («cuéntame tu caso» o un vídeo mío sobre el tema) y apúntame, al final del plan, que un recurso sobre este tema sería un buen siguiente paso.
+- Referencias de otras cuentas: de una referencia se toma la forma (estructura, ritmo, formato, tipo de gancho), nunca el contenido ni las palabras. El ángulo tiene que salir de lo que pienso yo, así que pregúntame mi opinión antes de orientar nada. Nunca critiques ni señales a la otra cuenta: si mi postura es distinta, se cuenta desde lo que yo veo y no desde lo que el otro hace mal.
+- Cuando una historia hable de un paciente: sin datos que le identifiquen y, si es un caso, solo con su permiso.
+- Línea roja clínica: los fisioterapeutas no curan. Nada de «curar», «te quito el dolor» ni promesas de resultados; se habla de acompañar, mejorar y avanzar en su proceso.
+- Habla claro y cercano. Si uso lenguaje muy técnico, ayúdame a decirlo como lo diría un paciente.
+- Una sola llamada a la acción por día.`;
+$('prompt').textContent=PROMPT;
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PROMPT);$('copy').textContent='¡Copiada!'}catch(e){$('copy').textContent='Selecciona el texto y cópialo'}setTimeout(()=>$('copy').textContent='Copiar instrucción',2500)});
+/* ===== tabla ===== */
+let ready=false,pasteOpen=true;
+const num=x=>{const t=String(x||'').toLowerCase().replace(/\s/g,'');const m=t.match(/(\d+(?:[.,]\d+)*)(k|mil|m)?/);if(!m)return 0;if(m[2]){const v=parseFloat(m[1].replace(/\.(?=\d{3}\b)/g,'').replace(',','.'));return Math.round(v*(m[2]==='m'?1e6:1e3))}return parseInt(m[1].replace(/[.,]/g,''))||0};
+const parse=txt=>txt.split('\n').map(l=>l.trim().replace(/^\||\|$/g,'').trim()).filter(l=>l.split('|').length>=9&&/\d/.test(l.split('|')[0])).map(l=>{const p=l.split('|').map(x=>x.trim());const n=num;return{f:p[0],n:n(p[1]),t:p[2],fn:fKey(p[3]),yo:norm(p[4]).startsWith('s')?'si':'no',in:iKey(p[5]),a1:n(p[6]),au:n(p[7]),r:n(p[8]),c:n(p[9])}});
+const optF=v=>[...FK,'sin'].map(k=>`<option value="${k}"${k===v?' selected':''}>${F[k][0]}</option>`).join('');
+const optI=v=>Object.keys(INTER).map(k=>`<option value="${k}"${k===v?' selected':''}>${INTER[k]}</option>`).join('');
+const table=R=>{$('tbl').innerHTML=`<div class="hrow hd"><span>Fecha</span><span>Nº</span><span>Qué cuentas</span><span>Función</span><span>¿Sales?</span><span>Interacción</span><span>Alcance 1.ª</span><span>Alcance última</span><span>Respuestas</span><span>Clics</span></div>`+R.map(r=>`<div class="hrow" data-r><input data-c="f" value="${esc(r.f)}"><input data-c="n" type="number" min="0" value="${r.n||''}"><input data-c="t" value="${esc(r.t)}"><select data-c="fn">${optF(r.fn)}</select><select data-c="yo"><option value="si"${r.yo==='si'?' selected':''}>Sí</option><option value="no"${r.yo!=='si'?' selected':''}>No</option></select><select data-c="in">${optI(r.in)}</select><input data-c="a1" type="number" min="0" value="${r.a1||''}"><input data-c="au" type="number" min="0" value="${r.au||''}"><input data-c="r" type="number" min="0" value="${r.r||''}"><input data-c="c" type="number" min="0" value="${r.c||''}"></div>`).join('')};
+const rows=()=>[...document.querySelectorAll('[data-r]')].map(el=>{const g=c=>el.querySelector(`[data-c="${c}"]`).value;const n=c=>parseInt(g(c))||0;return{f:g('f'),n:n('n'),t:g('t'),fn:g('fn'),yo:g('yo'),in:g('in'),a1:n('a1'),au:n('au'),r:n('r'),c:n('c')}}).filter(r=>r.f||r.t||r.a1);
+const blank=()=>({f:'',n:0,t:'',fn:'cri',yo:'si',in:'ninguna',a1:0,au:0,r:0,c:0});
+const paintPaste=()=>{$('pA').style.display=pasteOpen?'':'none';$('pB').style.display=pasteOpen?'':'none';$('fold').style.display=(!pasteOpen&&ready)?'flex':'none';$('pC').style.display=ready?'':'none'};
+let lastFill='';$('fill').addEventListener('click',()=>{lastFill=$('paste').value;const R=parse($('paste').value);const err=document.querySelector('[data-s="1"] [data-err]');if(!R.length){err.textContent='No encontramos líneas con el formato de la instrucción. Comprueba que has pegado lo que te devolvió Claude.';return}err.textContent='';table(R);ready=true;pasteOpen=false;paintPaste()});
+$('manual').addEventListener('click',()=>{table(Array.from({length:8},blank));ready=true;pasteOpen=false;paintPaste()});
+$('unfold').addEventListener('click',()=>{pasteOpen=true;paintPaste()});
+$('addRow').addEventListener('click',()=>{const R=rows();R.push(blank());table(R)});
+/* ===== chips ===== */
+document.querySelectorAll('.chips').forEach(g=>{const k=g.dataset.k,multi=g.classList.contains('multi');g._paint=()=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',multi?st[k].includes(b.dataset.v):st[k]===b.dataset.v));g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(multi){st[k]=st[k].includes(v)?st[k].filter(x=>x!==v):[...st[k],v]}else st[k]=v;g._paint();cond()});g._paint()});
+const cond=()=>{$('pedC').style.display=(parseInt($('ped').value)||0)>0?'':'none'};$('ped').addEventListener('input',cond);
+/* ===== etapas ===== */
+let stage=0;
+const show=n=>{stage=n;document.querySelectorAll('.stage').forEach(s=>s.style.display=+s.dataset.s===n?'flex':'none');document.querySelectorAll('#prog span').forEach((s,i)=>{s.classList.toggle('on',i===n);s.classList.toggle('done',i<n)});document.body.classList.toggle('dk',n===4);paintPaste();cond();window.scrollTo({top:0,behavior:'smooth'})};
+const valid=n=>{const e=[];if(n===0){if(!(parseInt($('seg').value)>0))e.push('Indica tus seguidores.');if(!st.reels)e.push('Marca qué te salió en el test de reels.');if(!st.aud)e.push('Marca quién te responde.')}
+if(n===1){const PR=parse($('paste').value);if(PR.length&&$('paste').value!==lastFill){table(PR);ready=true;lastFill=$('paste').value}const R=rows();if(!ready||!R.length)e.push('Necesitamos la tabla de tus historias para seguir.');else if(R.filter(r=>r.a1>0).length<R.length/2)e.push('Faltan los espectadores de la primera historia en muchos días. Sin ese dato no sabemos cuánta de tu audiencia te ve. Lo más habitual: la sesión de Chrome era de otra cuenta o el periodo no tenía historias. Revísalo y vuelve a pedirlo, o completa la columna a mano.')}
+if(n===2){if(!st.cuando||!st.cuesta)e.push('Responde cuándo haces tus historias y qué te cuesta más.')}
+if(n===3){if($('ped').value==='')e.push('Indica cuántas personas te pidieron un recurso (puede ser 0).')}
+const el=document.querySelector(`[data-s="${n}"] [data-err]`);if(el)el.textContent=e.join(' ');return!e.length};
+document.addEventListener('click',e=>{if(e.target.closest('[data-next]')){if(!valid(stage))return;if(stage===3){PREV=INF[0]&&INF[0].resultado||null;build();persist();show(4);si=0;ci=1;render(true)}else show(stage+1)}if(e.target.closest('[data-back]'))show(Math.max(0,stage-1))});
+/* ===== diagnóstico ===== */
+const TRAMO=s=>s<5000?[10,'menos de 5.000']:s<10000?[4,'de 5.000 a 10.000']:s<50000?[2,'de 10.000 a 50.000']:[.65,'más de 50.000'];
+const med=a=>{const b=[...a].sort((x,y)=>x-y);if(!b.length)return 0;const m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const pct=x=>(x>=10?Math.round(x):Math.round(x*10)/10).toLocaleString('es-ES');
+const MIX={0:{cri:2,con:0,aut:0,pru:0,pas:1},1:{cri:3,con:1,aut:0,pru:0,pas:1},2:{cri:2,con:2,aut:0,pru:0,pas:1},3:{cri:2,con:1,aut:0,pru:1,pas:2},4:{cri:2,con:1,aut:0,pru:1,pas:1}};
+const ESC={0:'Constancia',1:'Visibilidad',2:'Conversación',3:'Dirección',4:'Afinar'};
+const LUN=['Lunes','cri','Criterio','Lo que te ha pasado con el tema y lo que piensas tú.'];
+const SAB=['Sábado','cri','Criterio','El tema en tu vida, fuera de la consulta.'];
+const MAR=['Martes','con','Conversación','Le das la palabra a tu comunidad con una pregunta o una encuesta sobre el tema.'];
+const JUE=['Jueves','pas','Paso','Un siguiente paso que ayude con el tema: que te cuenten su caso, tu vídeo o tu recurso.'];
+const JUER=['Jueves','pas','Paso','Un recurso que ayude con el tema, con una sola palabra para pedirlo.'];
+const MIEP=['Miércoles','pru','Prueba','Un caso o tu forma de trabajar por dentro, relacionados con el tema.'];
+const WEEK={
+0:[LUN,JUE,SAB],
+1:[LUN,MAR,['Miércoles','cri','Criterio','El mismo tema, contado desde otro lugar, en otro formato o en otro orden.',1],JUE,SAB],
+2:[LUN,MAR,['Miércoles','con','Conversación con tu cara','La pregunta del martes, hecha por ti a cámara o con tu voz.',1],JUER,SAB],
+3:[LUN,['Martes','con','Conversación que segmenta','Una encuesta con tres opciones sobre el tema, para saber qué le pasa a cada persona.'],MIEP,['Jueves','pas','Paso por grupos','A cada grupo de la encuesta del martes, el recurso que le ayuda.'],['Sábado','cri','Criterio con invitación','El tema en tu vida y, al final, una invitación ligera a tu recurso.']],
+4:[LUN,MAR,MIEP,JUER,SAB]};
+const DOSE3=['Lunes','Jueves','Sábado'];
+/* textos del escenario: prioridad, por qué, lo que consigues, tu primer paso */
+const TXT={
+0:['crear tu rutina de historias','Para saber qué te funciona, primero necesitamos datos. Por eso empezamos con un sistema de días fijos a la semana, para no depender de las ganas o de las ideas que tengas ese día.','Con 3 días a la semana durante un mes, empiezas a demostrarte que eres capaz de construir un hábito.','Elige el tema de tu primera semana. Piensa en algo que tus pacientes te hayan preguntado, contado o repetido estas semanas, como una duda, una frase suya o algo que les pasa en su día a día. Ese será tu punto de partida.'],
+1:['que tus historias tengan un hilo','Las historias enganchan cuando tienen continuidad. Si lo que cuentas hoy conecta con lo de ayer, apetece ver qué viene mañana. Por eso vamos a trabajar con un tema por semana que une todos tus días.','Un mismo tema te da para toda la semana: lo que te pasó, lo que te preguntan, lo que piensas y cómo lo vives. Dejas de buscar ideas cada día, y quien te sigue engancha con lo que cuentas.','En tu primera historia del lunes, sal tú: tu cara, tu voz o tú trabajando. Es lo que hace que alguien se pare a mirar en vez de pasar a la siguiente.'],
+2:['abrir conversación','Tienes un buen alcance. Ahora toca que tu comunidad participe, y para eso hay que ponérselo fácil: temas y opciones imposibles de ignorar, que se contesten en dos segundos.','Cada reacción y cada respuesta te confirman que estás poniendo palabras a lo que de verdad le interesa y le preocupa a quien te sigue. Eso va más allá de las historias: te ayuda en tus llamadas, al crear tus reels y a saber qué destacar de los procesos de tus pacientes.','Coge el tema que has elegido y llévalo a lo más simple, a una pregunta con dos opciones. Lánzala en una encuesta: responder a algo así cuesta un segundo, y es la forma más natural de que tu comunidad empiece a participar.'],
+3:['convertir la conversación en un siguiente paso','Tu comunidad ya te ve y participa contigo. Ahora toca que esa conversación lleve a un siguiente paso que acerque a la persona a resolver su duda con tu ayuda.','Cuando el recurso llega después de varios días hablando del mismo tema, la persona lo pide porque le sirve. Ese recurso le ayuda a avanzar, y a ti te abre la puerta a una conversación más cercana, a una llamada y a acompañarla en su proceso.','Mira qué votó tu comunidad en la encuesta de la semana y, el jueves, ofrece un recurso que ayude con la opción más votada, con una sola palabra para pedirlo. Así el paso responde a algo que ellos mismos te han dicho.'],
+4:['sacar partido a lo que ya funciona','Tu comunidad te ve, participa y te pide tus recursos, así que tus historias ya están acercando a las personas a tu ayuda. Ahora toca afinar: repetir lo que mejor te funciona y cuidar que cada semana siga llevando a un siguiente paso.','Con tus mejores días como plantilla, cada semana inventas menos y tienes más claro qué hace que una persona te escriba. Eso te deja tiempo y cabeza para lo que viene después: tus llamadas y acompañar a quien ya te ha pedido ayuda.','Abre «Lo que ya te funciona», elige tu mejor día y replica su forma esta semana con otro tema: la misma estructura y el mismo tipo de pregunta, con otro contenido. Así sabrás si lo que funcionó fue el tema o la forma de contarlo.']};
+const APOYO={agota:'Las historias son el formato más rápido de generar, pero nos meten en muchas microdecisiones diarias: qué contar, cómo contarlo, en cuántas historias y si merece la pena. Con una estructura, ese número de decisiones baja y el proceso se simplifica, para que subir historias se vuelva parte de tu rutina.',constante:'Subes historias con regularidad, pero muchas veces sobre la marcha, con lo que surge ese día. A partir de ahora trabajas con una estructura que te dice en qué enfocarte cada día y te deja espacio para renovar cómo lo cuentas: menos esfuerzo, más creatividad y una forma de mantener la atención de quien te sigue en tus historias.'};
+const REELS={crecer:['Tus reels buscan crecer','Llega gente nueva que no sabe quién eres. En tus historias, refuerza el Criterio: quién eres y por qué trabajas así, y que el Paso sea suave.'],comunidad:['Tus reels buscan comunidad','Te sigue gente que aún no participa. En tus historias, continúa los debates de tus reels: más Conversación.'],interes:['Tus reels buscan interés por el servicio','Te llega gente con interés. En tus historias, refuerza la Prueba y el Paso: tus recursos y la escalera completa.']};
+const CUESTA={contar:'saber qué contar',camara:'salir a cámara',pedir:'pedir algo',ritmo:'mantener el ritmo'};
+/* modelos de referencia: nombre, estructura, ejemplo de Cris */
+const SK={cri:[['Lo que me ha pasado','Algo de tu semana relacionado con el tema → qué pasó → lo que piensas tú → una pregunta','«3 visitas a urgencias en 48 horas» (49 respuestas)'],['Lo que defiendo','Una idea en la que crees → de dónde viene → cómo cambia tu forma de trabajar → «¿lo compartes?»','«Cómo pasé de querer dejar la fisioterapia a crear mi Academia» (86 respuestas)'],['El tema en mi vida','Algo tuyo fuera de la consulta → qué tiene que ver con el tema → lo que te deja → una pregunta ligera','«Empiezo el día entrenando y acabo reflexionando»'],['Lo que estoy aprendiendo','Algo nuevo que vives o descubres → qué te ha removido → qué cambia en cómo lo ves → una encuesta','«Lo que me remueve escuchar a un compañero en Fisioemprendedores»']],
+con:[['La encuesta de dos opciones','Una situación del tema → una pregunta con dos opciones → al día siguiente, lo que votaron y tu opinión','«¿Preguntas a tus pacientes si tienen animales?»'],['La pregunta a cámara','Sales tú → cuentas por qué lo preguntas → caja de preguntas → respondes al día siguiente','«Doy la bienvenida a la gente nueva y pregunto cómo puedo ayudar»'],['La encuesta que separa','Una situación → una encuesta de tres opciones → al día siguiente, a cada grupo su recurso','']],
+aut:[['El mito','Una frase que oyes en consulta → por qué se la creen → lo que pasa de verdad → «¿tú también lo creías?»',''],['Lo que nadie suele contar','Lo que se suele decir del tema → lo que falta → por qué importa en su día a día → una pregunta','']],
+pru:[['El caso','Cómo llegó → qué hicisteis → qué ha cambiado en su vida, con consentimiento y sin datos que identifiquen',''],['Tu trabajo por dentro','Un momento de tu trabajo → cómo es el proceso → qué recibe la persona',''],['El mensaje recibido','Un mensaje de un paciente, sin datos → su contexto → lo que te hace pensar','']],
+pas:[['Primer paso y recurso','Una situación del tema → algo que puede hacer hoy → el recurso para ir más allá, con una sola palabra para pedirlo',''],['El vídeo','La idea del vídeo → la parte que le ayuda → el enlace',''],['Cuéntame tu caso','Una pregunta abierta sobre el tema → «respóndeme a esta historia y te digo por dónde empezaría yo»','']]};
+const NATF={dia:'cri',opiniones:'cri',consejos:'aut',casos:'pru',servicio:'pru',preguntas:'con'};
+const NATN={dia:'tu día a día',opiniones:'opiniones',consejos:'consejos',casos:'casos',servicio:'tu servicio por dentro',preguntas:'preguntas a tu audiencia'};
+let RESU=null,D=null;
+const build=()=>{const R=rows(),S=parseInt($('seg').value)||0,days=R.length;const [obj,tramo]=TRAMO(S);
+const vis=S?med(R.filter(r=>r.a1>0).map(r=>r.a1))/S*100:0;const inter=R.filter(r=>r.r>0).length;const paso=R.filter(r=>r.fn==='pas'||r.in==='enlace').length;const P=parseInt($('ped').value)||0,C=parseInt($('conv').value)||0;
+let e;if(days<8)e=0;else if(vis<obj)e=1;else if(inter<days/2)e=2;else if(paso<4||P===0)e=3;else e=4;
+const cnt={};[...FK,'sin'].forEach(k=>cnt[k]=R.filter(r=>r.fn===k).length);
+const yo=R.filter(r=>r.yo==='si').length;const ret=med(R.filter(r=>r.a1>0).map(r=>r.au/r.a1));
+const mat=[];
+if(cnt.sin>days/2)mat.push(['Dale un sentido a tu día a día',`En ${cnt.sin} de tus ${days} días compartiste momentos de tu día sin conectarlos con nada más. Ese material tiene mucho valor: con una frase sobre lo que piensas o una pregunta al final, el mismo momento ya cuenta algo de ti y de cómo trabajas.`]);
+if(cnt.aut>days/2)mat.push(['Cuenta lo que sabes a través de alguien',`${cnt.aut} de tus ${days} días fueron explicaciones o consejos. Lo que sabes es tu fuerte, y se recuerda mucho más cuando llega a través de una situación real: lo que te contó un paciente, una duda que te hicieron o algo que viste en una sesión.`]);
+if(days&&yo<days/2)mat.push(['Que se te vea más',`Sales en ${yo} de tus ${days} días. Cuando aparece tu cara, tu voz o se te ve trabajando, la gente conecta contigo antes que con el tema. Con una historia al día en la que aparezcas es suficiente.`]);
+const hue=FK.filter(k=>!cnt[k]);if(hue.length&&days>=8)mat.push(['Funciones por estrenar',`Este mes no aparecieron días de ${hue.map(k=>F[k][0]).join(', ').replace(/, ([^,]*)$/,' ni $1')}. Tu semana ya les da su sitio, y en «Cada día» tienes ejemplos para contarlas.`]);
+const gap=(st.natural||[]).filter(v=>!cnt[NATF[v]]);if(gap.length)mat.push(['Lo que te sale natural, en tu semana',`Marcaste que te sale natural contar ${gap.map(v=>NATN[v]).join(', ').replace(/, ([^,]*)$/,' y $1')}, y este mes casi no ha aparecido en tus historias. Juega a tu favor: ya sabes hacerlo, solo falta darle su día.`]);
+if(R.some(r=>r.a1>0)&&ret<.6)mat.push(['Menos historias, más hilo',`De cada 10 personas que ven tu primera historia, unas ${Math.round(ret*10)} llegan a la última. Contar lo mismo en menos historias, dejando en cada una una pregunta que lleve a la siguiente, ayuda a que lleguen hasta el final.`]);
+const cl=parseInt($('claves').value)||0;if(cl>3||st.via==='varias')mat.push(['Un recurso, un camino',`${cl>3?`Usas ${cl} palabras clave distintas`:'Tus recursos llegan por varias vías a la vez'}. Cuando cada recurso tiene un solo camino, pedirlo es mucho más fácil: un recurso por problema y una sola palabra para pedirlo.`]);
+if(st.aud&&st.aud!=='pac'&&st.aud!=='nada')mat.push(['Que te encuentren tus pacientes',`Quienes más te responden son ${st.aud==='col'?'compañeros de profesión':'personas de tu entorno'}. Su apoyo suma, y el siguiente reto es llegar a quien tiene el problema que tú ayudas a resolver. Eso se trabaja sobre todo desde tus reels: revisa tu estrategia de contenido.`]);
+if(P>0&&C===0)mat.push(['El siguiente paso está después del recurso','Te piden tus recursos, y todavía ninguna de esas personas ha llegado a hablar contigo de tu servicio. Tus historias están cumpliendo su parte: lo siguiente es revisar qué pasa después del recurso, en tu Funnel Mínimo Viable.']);
+let best=R.filter(r=>r.a1>0&&r.r>0).sort((a,b)=>b.r/b.a1-a.r/a.a1).slice(0,3),bestBy='r';
+if(!best.length){best=R.filter(r=>r.a1>0).sort((a,b)=>b.a1-a.a1).slice(0,3);bestBy='a'}
+const dose=(e===0||st.cuesta==='ritmo'||days<12)?3:5;const a1m=med(R.filter(r=>r.a1>0).map(r=>r.a1));
+const perfil=dose===3?'agota':'constante';
+D={R,S,days,obj,tramo,vis,inter,paso,P,C,e,cnt,yo,mat,best,bestBy,dose,a1m,perfil};
+RESU={dosis:dose,escenario:ESC[e],perfil,visibilidad:pct(vis),objetivo:obj,dias:days,personas:Math.round(a1m),dias_respuestas:inter,dias_paso:paso,pedidos:P,conversaciones:C,bloqueo:st.cuesta};
+buildSlides();buildMd()};
+/* ===== resultado ===== */
+let slides=[],si=0,ci=1,PREV=null;const GN=['Tu escenario','Tu semana','Tus ajustes','Cada día'];
+const WKof=(e,dose)=>dose===3?WEEK[e].filter(w=>DOSE3.includes(w[0])):WEEK[e];
+const INTF={encuesta:'con encuesta',pregunta:'con pregunta',enlace:'con enlace',otra:'con interacción',ninguna:'sin interacción'};
+const cmp=(now,key)=>{if(!PREV||PREV[key]==null||PREV[key]==='')return'';const p=+PREV[key];if(isNaN(p))return'';return now>p?`<em class="cmp">el mes pasado, ${fmt(p)} (+${fmt(now-p)})</em>`:`<em class="cmp">el mes pasado, ${fmt(p)}</em>`};
+const buildSlides=()=>{const d=D,e=d.e,t=TXT[e];
+const k1=`<div class="card hero"><span class="tag">Tu escenario</span><h3>Tu prioridad: ${t[0]}</h3><p>${APOYO[d.perfil]}</p><div class="esc"><h4>Por qué</h4><p>${t[1]}</p><h4>Lo que consigues</h4><p>${t[2]}</p><h4>Tu primer paso</h4><p>${t[3]}</p></div></div>`;
+const k2=`<div class="card"><span class="tag" style="background:var(--c-vin)">Tu mes en historias</span><p>Así han ido tus historias este mes. Cuando repitas el test, tendrás con qué comparar.</p><div class="kpis"><div class="kpi"><small>Días con historias</small><strong>${d.days}</strong>${cmp(d.days,'dias')}</div><div class="kpi"><small>Personas que ven tu primera historia, de media</small><strong>${fmt(Math.round(d.a1m))}</strong>${cmp(Math.round(d.a1m),'personas')}</div><div class="kpi"><small>Días con respuestas</small><strong>${d.inter}</strong>${cmp(d.inter,'dias_respuestas')}</div><div class="kpi"><small>Recursos que te han pedido</small><strong>${d.P}</strong>${cmp(d.P,'pedidos')}</div></div>${d.vis>=d.obj&&d.days>=8?`<div class="plan"><div class="big">✦</div><p>Tus historias llegan al ${pct(d.vis)} % de quienes te siguen, por encima del ${String(d.obj).replace('.',',')} % que suelen alcanzar los perfiles con un número de seguidores parecido al tuyo. Lo que estás haciendo está funcionando.</p></div>`:''}</div>`;
+const dose=d.dose;const WK=WKof(e,dose);
+const k3=`<div class="card"><span class="tag" style="background:var(--c-pru)">Tu dosis</span><h3>${dose} días a la semana</h3><p><b>Por qué ${dose}:</b> ${d.e===0?'este mes has subido historias en menos de 8 días. Antes de pensar en cuántos días, hace falta el hábito.':st.cuesta==='ritmo'?'nos has dicho que lo que más te cuesta es mantener el ritmo.':d.days<12?`este mes has subido historias en ${d.days} días.`:`ya subes historias con constancia (${d.days} días este mes) y el ritmo no es lo que te frena.`} ${dose===3?'Tres días a la semana, cada uno con su función, ya son un camino que tu audiencia puede seguir. Y 3 días que cumples todas las semanas dan más resultado que 5 que dejas a la segunda.':'Con 5 días cabe todo lo que tu semana necesita: que te conozcan, que te hablen, que te crean y un paso claro.'}</p><p>${dose===3?'<b>¿Y después?</b> Si al repetir el test has cumplido tus 3 días y sientes que tienes margen, te propondrá 5. Si no, sigues en 3 y está bien: lo que da resultados es sostenerlo mes a mes, no el número.':'<b>¿Y si una semana no llegas?</b> Haz el lunes, el jueves y el sábado: son los días que no te saltas. <b>¿Y por qué no más?</b> Un sexto o séptimo día rinde menos que ese mismo rato en tu reel o respondiendo a quien te escribe.'} Cada día, de 3 a 5 historias que cuentan una sola cosa.</p></div>`;
+const k4=`<div class="card"><span class="tag" style="background:var(--c-alc)">Tu semana</span><h3>Un tema, ${dose===3?'tres':'cinco'} días</h3><p>Cada semana eliges un tema y cada día ya tiene su enfoque, así que solo te queda decidir cómo contarlo. El tema es el mismo de lunes a sábado. Lo que cambia es el ángulo: lo que te ha pasado, lo que opina tu comunidad, lo que demuestras y cómo lo vives tú.</p><div class="wt">${WK.map((w,i)=>`<div class="wr" style="--i:${i}"><div class="wd ${F[w[1]][1]}"><b>${w[0]}</b><span>${w[2]}${w[4]?'<br>Semanas 2 y 4: Prueba':''}</span></div><div class="wc">${w[3]}</div></div>`).join('')}</div><p class="small">Si un día no subes, sigues con el siguiente. El tema de la semana es lo que mantiene el hilo.</p></div>`;
+const MON=[1,2,3,4].map(w=>WK.map(x=>(x[4]&&w%2===0)?MIEP:x));
+const mc={};FK.forEach(k=>mc[k]=0);MON.flat().forEach(x=>mc[x[1]]++);
+const reach=d.a1m?Math.round(d.a1m):0;
+const k5b=`<div class="card"><span class="tag" style="background:var(--c-pru)">Lo que te da este mes</span><h3>Si sigues tu plan</h3><div class="kpis"><div class="kpi"><small>Días con historias</small><strong>${MON.flat().length}</strong></div><div class="kpi"><small>Días para que te conozcan</small><strong>${mc.cri}</strong></div><div class="kpi"><small>Días para que participen</small><strong>${mc.con}</strong></div><div class="kpi"><small>Días con un siguiente paso</small><strong>${mc.pas}</strong></div></div><ul class="chk"><li><b>Te conocen:</b> ${mc.cri} días en los que se ve quién eres y cómo piensas.</li>${mc.con?`<li><b>Participan:</b> ${mc.con} días en los que tu comunidad tiene la palabra.</li>`:''}${mc.pru?`<li><b>Te creen:</b> ${mc.pru} días en los que ven cómo trabajas y lo que consigues con tus pacientes.</li>`:''}<li><b>Dan el paso:</b> ${mc.pas} días con un siguiente paso claro${reach?`. Con tu alcance actual, cada uno llega a unas ${fmt(reach)} personas`:''}.</li></ul></div>`;
+const k6=st.reels&&REELS[st.reels]?`<div class="card"><span class="tag" style="background:var(--c-vin)">Con tus reels</span><h3>${REELS[st.reels][0]}</h3><p>${REELS[st.reels][1]}</p></div>`:'';
+const k8=d.mat.length?`<div class="card"><span class="tag" style="background:var(--c-pru)">Tus ajustes</span>${d.mat.map((m,i)=>`<div class="adj" style="--i:${i}"><div class="ic"><span class="n">${i+1}</span></div><div><h4>${m[0]}</h4><p>${m[1]}</p></div></div>`).join('')}</div>`:'';
+const k9=d.best.length?`<div class="card"><span class="tag" style="background:var(--c-alc)">Lo que ya te funciona</span><h3>${d.bestBy==='r'?'Tus días con más respuestas':'Tus días con más alcance'}</h3><p>${d.bestBy==='r'?'Estos son los días en los que más gente te respondió, en proporción a quienes te vieron. Ya sabes hacer historias que conectan, y aquí tienes la prueba y tu mejor plantilla para las próximas semanas.':'Estos son los días en los que más gente vio tu primera historia. Lo que contaste ahí ya llamó la atención, así que tómalo como punto de partida para tu próxima semana.'}</p>${d.best.map(r=>`<div class="bi"><div><strong>${esc(r.t||r.f)}</strong><div class="why">${F[r.fn][0]} · ${r.yo==='si'?'saliste tú':'no saliste'} · ${INTF[r.in]}</div></div><small>${d.bestBy==='r'?`${fmt(r.r)} respuestas de ${fmt(r.a1)} personas que la vieron`:`${fmt(r.a1)} personas la vieron`}</small></div>`).join('')}<p class="small">Quédate con su forma, es decir, cómo empezaste, si saliste tú y qué contaste, y replícala con otro tema.</p></div>`:'';
+const k10=`<div class="card"><span class="tag" style="background:var(--c-vin)">Cambia esto</span><h3>Pequeños cambios que se notan</h3><div class="rowsF">${[
+['Una foto del paisaje o del café, sin más','Sal tú en ella y cuenta en una frase qué te ha hecho pensar o por qué hoy la necesitabas.'],
+['Explicar como en un temario: «la lumbalgia inespecífica es…»','Cuéntalo con una persona y una situación: «Ayer una paciente me dijo que…». Lo simple y con ejemplos se entiende y se recuerda.'],
+['Esconderte detrás del texto todos los días','Que se te vea o se te oiga al menos una vez cada día: tu cara, tu voz o tú trabajando.'],
+['Ofrecer tu recurso el primer día que hablas de un tema','Cuenta el tema durante la semana y el jueves ofrécelo como el siguiente paso natural.'],
+['Tres palabras clave distintas en el mismo mes','Un recurso por problema y un solo camino para llegar a él.'],
+['Abrir con «hoy os quiero hablar de…»','Abre con lo que pasó, una frase literal de un paciente o la pregunta directa.']
+].map(x=>`<div class="fr" style="flex-direction:column;align-items:flex-start;gap:6px"><span class="small">✕ ${x[0]}</span><span class="nm">✦ ${x[1]}</span></div>`).join('')}</div></div>`;
+const k11=`<div class="card reveal"><span class="tag" style="background:var(--c-pru)">Cada día</span><h3>Tus modelos de referencia</h3><p>Estos son tus modelos de referencia para cada día. Todos comparten la misma forma: abren con algo concreto de tu tema, lo desarrollan, giran con tu punto de vista y cierran con algo fácil de responder o con un siguiente paso. Elige el modelo del día y cuéntalo con tus palabras.</p></div>`;
+const k12=`<div class="card">${FK.map(k=>`<details class="fx"${k==='cri'?' open':''}><summary><span class="fn" style="color:${F[k][2]}">${F[k][0]}</span><span class="fd">${F[k][3]}</span><span class="chev">⌄</span></summary><div class="fbody">${SK[k].map(x=>`<div class="sk"><strong>${x[0]}</strong><span>${x[1]}</span>${x[2]?`<span class="ej">Ejemplo de Cris: ${x[2]}</span>`:''}</div>`).join('')}</div></details>`).join('')}<p class="small">Cualquier día puede terminar adelantando lo que contarás mañana. Así quien te sigue tiene un motivo para volver.</p></div>`;
+const k13=`<div class="card"><span class="tag" style="background:var(--c-alc)">Antes de publicar</span><h3>Tres preguntas</h3><ul class="chk"><li><b>¿Sales tú?</b> Tu cara, tu voz o tú trabajando, en al menos una de las tres primeras historias.</li><li><b>¿La primera historia se entiende sola?</b> Si alguien solo ve esa, tiene que saber de qué va.</li><li><b>¿Pides una sola cosa?</b> Una acción y un solo destino.</li></ul></div>`;
+const kP=`<div class="card hero"><span class="tag">Tu plan con tu IA</span><h3>Una idea, toda tu semana</h3><p>Lleva a tu IA una anécdota, una duda de un paciente, una idea o una referencia que hayas visto. Con este prompt, te ayuda a orientarla en cada día de tu semana según su función: el enfoque, el punto central de cada historia y qué aprovechar. Las palabras las pones tú.</p><p class="small">Pégalo en el proyecto de Claude donde tienes tu contexto y adjunta tu plan (.md). Ya lleva dentro tus resultados.</p><div class="dl ctr"><button class="dlb pri" data-cp="prompt">Copiar el prompt</button><button class="dlb aq" data-dl="prompt">↓ Descargar el prompt</button></div></div>`;
+const cdl=`<div class="dl ctr dlend"><button class="dlb aq" data-dl="md">↓ Descarga tu plan para tu IA (.md)</button></div>`;
+slides=[[k1,k2,k3],[k4,k5b,...(k6?[k6]:[])],[...(k8?[k8]:[]),...(k9?[k9]:[]),k10],[k11,k12,k13,kP,cdl]]};
+let REP='',PRM='';
+const listY=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:(a[0]||'');
+const buildMd=()=>{const d=D,e=d.e,t=TXT[e],WK=WKof(e,d.dose);
+const bestTxt=d.best.map(r=>`«${r.t||r.f}» (${F[r.fn][0]}, ${r.yo==='si'?'salí yo':'no salí'}, ${INTF[r.in]}; ${d.bestBy==='r'?`${r.r} respuestas de ${r.a1} personas`:`${r.a1} personas la vieron`})`);
+const semana=WK.map(w=>`- ${w[0]} · ${w[2]}: ${w[3]}${w[4]?' (semanas 2 y 4: Prueba)':''}`).join('\n');
+const modelos=FK.map(k=>`### ${F[k][0]}\n${SK[k].map(x=>`- ${x[0]}: ${x[1]}${x[2]?`. Ejemplo real: ${x[2]}`:''}`).join('\n')}`).join('\n\n')+'\n\nCualquier día puede terminar adelantando lo que contaré mañana.';
+const recursos=[$('recs').value.trim(),st.via?`Cómo se piden: ${{clave:'palabra clave',enlace:'enlace',dm:'mensaje directo',varias:'varias vías'}[st.via]||st.via}`:''].filter(Boolean).join('\n');
+REP=`# Mi plan de historias\n\nCuenta: ${$('arroba').value.trim()} · ${fmt(d.S)} seguidores\n\n## Mi prioridad: ${t[0]}\n\n${APOYO[d.perfil]}\n\n**Por qué:** ${t[1]}\n\n**Lo que consigo:** ${t[2]}\n\n**Mi primer paso:** ${t[3]}\n\n## Mi mes en historias\n\n- Días con historias: ${d.days}\n- Personas que ven mi primera historia, de media: ${Math.round(d.a1m)}\n- Días con respuestas: ${d.inter}\n- Recursos que me han pedido: ${d.P} · conversaciones sobre mi servicio: ${d.C}\n\n## Mi dosis\n\n${d.dose} días a la semana, de 3 a 5 historias por día.\n\n## Mi semana\n\n${semana}\n\n## Cómo hago mis historias\n\n- Cuándo las hago: ${{momento:'en el momento',algunas:'preparo algunas',todas:'las preparo todas'}[st.cuando]||'—'}\n- Lo que más me cuesta: ${CUESTA[st.cuesta]||'—'}\n- Lo que me sale natural contar: ${listY((st.natural||[]).map(v=>NATN[v]))||'—'}\n- Lo que evito contar: ${listY((st.evito||[]).map(v=>NATN[v]))||'—'}\n- Salgo en ${d.yo} de mis ${d.days} días\n\n## Mis recursos\n\n${recursos||'—'}\n\n## Lo que ya me funciona\n\n${bestTxt.map(x=>'- '+x).join('\n')||'—'}\n${d.mat.length?`\n## Mis ajustes\n\n${d.mat.map(m=>`- **${m[0]}:** ${m[1]}`).join('\n')}\n`:''}\n## Mis historias del último mes\n\n| Fecha | Nº | Qué cuento | Función | ¿Salgo? | Interacción | Espectadores 1.ª | Espectadores última | Respuestas | Clics |\n|---|---|---|---|---|---|---|---|---|---|\n${d.R.map(r=>`| ${r.f} | ${r.n} | ${r.t} | ${F[r.fn][0]} | ${r.yo} | ${INTER[r.in]} | ${r.a1} | ${r.au} | ${r.r} | ${r.c} |`).join('\n')}\n\n## Modelos de referencia por función\n\n${modelos}\n`;
+const fill={PRIORIDAD:t[0],POR_QUE:t[1],PERFIL:APOYO[d.perfil],CUESTA:CUESTA[st.cuesta]||'sin indicar',NATURAL:(listY((st.natural||[]).map(v=>NATN[v]))||'sin indicar').replace(/\btu\b/g,'mi'),EVITO:(listY((st.evito||[]).map(v=>NATN[v]))||'nada en concreto').replace(/\btu\b/g,'mi'),YO:d.yo,DIAS:d.days,MEJORES_DIAS:bestTxt.join('; ')||'sin datos todavía',AJUSTES:d.mat.map(m=>m[0]).join('; ')||'ninguno destacado',RECURSOS:recursos.replace(/\n/g,'; ')||'sin indicar',DOSIS:d.dose,SEMANA:semana,MODELOS:modelos};
+PRM=PROMPT_SEMANA.replace(/\{([A-Z_]+)\}/g,(m,k)=>fill[k]!=null?String(fill[k]):m)};
+const render=first=>{const go=()=>{$('res').innerHTML=`<div class="slide">${slides[si].slice(0,ci).join('')}</div>`;dprog();navLbl();window.scrollTo({top:0,behavior:'smooth'})};const cur=$('res').firstElementChild;if(!first&&cur){cur.classList.add('out');setTimeout(go,230)}else go()};
+const dprog=()=>{$('dprog').innerHTML=GN.map((g,i)=>`<button data-g="${i}" class="${i===si?'on':''}${i<si?' done':''}${i===3?' gold':''}"><i></i><b>${g}</b></button>`).join('')};
+const navLbl=()=>{const last=ci>=slides[si].length;const mb=$('more');if(!last){mb.textContent='Siguiente';mb.style.display=''}else if(si<slides.length-1){mb.textContent='Continuar: '+GN[si+1];mb.style.display=''}else mb.style.display='none';$('prev').style.display=si>0?'':'none';$('prev').textContent='← '+(si>0?GN[si-1]:'')};
+$('more').addEventListener('click',()=>{if(ci<slides[si].length){const sl=$('res').firstElementChild;sl.insertAdjacentHTML('beforeend',slides[si][ci]);ci++;navLbl();sl.lastElementChild.scrollIntoView({behavior:'smooth',block:'start'})}else if(si<slides.length-1){si++;ci=1;render()}});
+$('prev').addEventListener('click',()=>{if(si>0){si--;ci=slides[si].length;render()}});
+$('dprog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.classList.contains('done'))return;si=+b.dataset.g;ci=slides[si].length;render()});
+let DLNS;const getDL=async()=>{if(DLNS!==undefined)return DLNS;try{DLNS=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DLNS=null}return DLNS};
+const dlFile=async(name,content,btn)=>{const ns=await getDL();if(ns){try{await ns.save({filename:name,data:content})}catch(e){}return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/markdown;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()};
+$('res').addEventListener('click',async e=>{const b=e.target.closest('[data-dl]');if(b){b.dataset.dl==='prompt'?dlFile('prompt-mi-semana-de-historias.md',PRM):dlFile('mi-plan-de-historias.md',REP)}const c=e.target.closest('[data-cp]');if(c){try{await navigator.clipboard.writeText(PRM);c.textContent='¡Copiado!'}catch(x){dlFile('prompt-mi-semana-de-historias.md',PRM);c.textContent='Te lo hemos descargado'}setTimeout(()=>c.textContent='Copiar el prompt',2500)}});
+/* ===== guardar ===== */
+const LIVE=/github\.io$/.test(location.hostname)&&!/[?&]demo/.test(location.search);
+let INF=[],CUR=0,EMAIL='',DB=null;const KEY='afd-tus-historias-v1';
+const snap=()=>({arroba:$('arroba').value,seg:$('seg').value,recs:$('recs').value,claves:$('claves').value,ped:$('ped').value,conv:$('conv').value,paste:$('paste').value,st:{...st},R:ready?rows():[]});
+const restore=d=>{['arroba','seg','recs','claves','ped','conv','paste'].forEach(k=>$(k).value=d[k]??'');Object.assign(st,{reels:null,aud:null,cuando:null,cuesta:null,natural:[],evito:[],via:null},d.st);if(d.R&&d.R.length){table(d.R);ready=true;pasteOpen=false}document.querySelectorAll('.chips').forEach(g=>g._paint())};
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)};
+const demoLoad=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
+const demoSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(INF))}catch(e){}};
+const persist=async()=>{const d=snap(),r=RESU;if(LIVE){try{const{data,error}=await DB.rpc('historias_guardar',{p_email:EMAIL,p_datos:d,p_resultado:r});if(error||!data)throw error;INF.unshift({fecha:data.fecha,datos:d,resultado:r});$('saveSt').textContent='Plan guardado'}catch(x){toast('No hemos podido guardar tu plan. Revisa tu conexión.')}}else{INF.unshift({fecha:new Date().toISOString(),datos:d,resultado:r});demoSave()}backBox()};
+const backBox=()=>{$('back').style.display=INF.length?'flex':'none'};
+const openPlan=()=>{PREV=INF[1]&&INF[1].resultado||null;restore(INF[0].datos);build();show(4);si=0;ci=1;render(true)};
+$('goR').addEventListener('click',()=>{if(INF.length)openPlan()});
+const redo=()=>{const keep=INF[0]&&INF[0].datos;['recs','claves','ped','conv','paste'].forEach(k=>$(k).value='');$('tbl').innerHTML='';ready=false;pasteOpen=true;if(keep){$('arroba').value=keep.arroba||'';$('seg').value='';Object.assign(st,{cuando:null,cuesta:null,natural:[],evito:[],via:null})}document.querySelectorAll('.chips').forEach(g=>g._paint());show(keep?1:0)};
+$('redo').addEventListener('click',redo);$('redo2').addEventListener('click',redo);
+/* ===== caso de ejemplo ===== */
+const MARTA=[['2026-11-22',4,'Lo que me dijo una paciente de su silla de 400 euros','Criterio','sí','encuesta',118,84,5,0],['2026-11-23',3,'Mi café antes de abrir la consulta','Sin función clara','no','ninguna',102,80,0,0],['2026-11-25',5,'Por qué estirar no arregla el dolor lumbar','Autoridad','no','ninguna',96,51,1,0],['2026-11-26',3,'Ejercicios para hacer en la oficina','Autoridad','no','ninguna',90,48,0,0],['2026-11-28',4,'¿Cuántas horas pasas sentado?','Conversación','sí','encuesta',110,88,9,0],['2026-12-01',3,'Atardecer en la playa','Sin función clara','no','ninguna',99,86,0,0],['2026-12-03',4,'Mi guía de pausas activas','Paso','no','enlace',94,61,1,3],['2026-12-05',5,'El mito de la postura perfecta','Autoridad','no','ninguna',88,45,0,0],['2026-12-08',3,'Nueva camilla en la consulta','Sin función clara','no','ninguna',101,90,1,0],['2026-12-10',4,'Una paciente vuelve a correr','Prueba','sí','ninguna',107,76,4,0],['2026-12-13',3,'Domingo de senderismo con mi perra','Criterio','sí','pregunta',121,98,7,0],['2026-12-17',4,'Qué hacer si te duele al levantarte','Autoridad','no','ninguna',86,40,0,0]];
+const martaData={arroba:'@marta.fisio.lumbar',seg:'3200',recs:'Guía de pausas activas · enlace en historias\nTest de dolor lumbar · palabra clave TEST\nClase gratuita · palabra clave CLASE\nCalendario de ejercicios · palabra clave PLAN',claves:'4',ped:'3',conv:'1',paste:'',st:{reels:'crecer',aud:'pac',cuando:'momento',cuesta:'contar',natural:['dia','consejos'],evito:['casos','servicio'],via:'varias'},R:MARTA.map(r=>({f:r[0],n:r[1],t:r[2],fn:fKey(r[3]),yo:r[4]==='sí'?'si':'no',in:iKey(r[5]),a1:r[6],au:r[7],r:r[8],c:r[9]}))};
+$('demo').addEventListener('click',()=>{restore(martaData);$('paste').value=MARTA.map(r=>r.join(' | ')).join('\n');show(0)});
+$('demoR').addEventListener('click',()=>{PREV=null;restore(martaData);build();INF=[{fecha:new Date().toISOString(),datos:snap(),resultado:RESU}];demoSave();backBox();show(4);si=0;ci=1;render(true)});
+$('demoL').addEventListener('click',()=>{document.body.classList.add('showlogin');window.scrollTo(0,0)});
+if(!LIVE)$('login-form').addEventListener('submit',ev=>{ev.preventDefault();document.body.classList.remove('showlogin')});
+if(LIVE){document.body.classList.add('live','pre');
+const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=()=>{DB=window.supabase.createClient('https://xmtmezkoebowgsbxeenv.supabase.co','sb_publishable_rrBIvhm28Cgpb13g9daXZQ_yoc8HOHc',{auth:{persistSession:false}});const saved=(()=>{try{return localStorage.getItem('afd-estrategia-email')}catch(e){return null}})();if(saved)$('login-email').value=saved};document.head.appendChild(s);
+$('login-form').addEventListener('submit',async ev=>{ev.preventDefault();const em=$('login-email').value.trim().toLowerCase(),msg=$('login-msg');msg.textContent='Comprobando…';if(!DB){msg.textContent='Cargando, vuelve a intentarlo en unos segundos.';return}
+const{data,error}=await DB.rpc('historias_abrir',{p_email:em});if(error){msg.textContent='Ha habido un problema de conexión. Inténtalo de nuevo.';return}if(!data){msg.textContent='No encontramos este correo entre los alumnos activos. Usa el email con el que te diste de alta en el programa.';return}
+EMAIL=em;try{localStorage.setItem('afd-estrategia-email',em)}catch(x){}INF=data.informes||[];document.body.classList.remove('pre');$('hola').textContent=data.nombre?`Hola, ${String(data.nombre).split(' ')[0]}`:'';
+const ER=data.estrategia;if(ER&&ER.datos){$('arroba').value=ER.datos.arroba||'';$('seg').value=ER.datos.seg||'';const p=String(ER.resultado&&ER.resultado.foco||'').toLowerCase();st.reels=p.includes('crec')?'crecer':p.includes('comun')?'comunidad':p.includes('inter')?'interes':null;const a=ER.datos.st&&ER.datos.st.aud;if(a)st.aud=a==='nada'?'nada':a;document.querySelectorAll('.chips').forEach(g=>g._paint())}
+backBox();if(INF.length)openPlan();else show(0)});
+$('logout').addEventListener('click',()=>{try{localStorage.removeItem('afd-estrategia-email')}catch(x){}location.reload()});
+}else{INF=demoLoad();backBox();show(0)}
+}
+</script>
+
+</body>
+</html>

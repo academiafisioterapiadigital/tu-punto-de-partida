@@ -44,3 +44,13 @@ Insertar su fila en `seguimiento_alumnos` con sus etapas y enviarle el enlace.
 - **Autoguardado:** mientras rellena el test, el avance se guarda solo en `ejercicio_tu_estrategia_borrador` (uno por alumno). Si sale a mitad, al volver continúa donde lo dejó. Al terminar, el borrador pasa a ser un informe y se borra. Si ya hizo el test, entra directamente a sus formatos; puede repetir el test cuando quiera.
 - **Formatos:** el menú y sus enlaces viven en el propio `index.html` (objeto `FM`). La lista de trabajo está en afd-brain: `20-formacion/modulos/rompe-la-cuarta-pared/clases-extra-estrategia/ejemplos-de-formatos.md`.
 - **Descarga:** al final, el alumno descarga su informe en `.md` para dárselo a su Claude.
+
+---
+
+# Tus historias · Test y plan de historias (`/historias/`)
+
+- **Publicada en:** https://academiafisioterapiadigital.github.io/tu-punto-de-partida/historias/ (vista previa sin guardar: añade `?demo`).
+- **Datos:** Supabase, tabla `ejercicio_tus_historias` (una fila por test: `datos` con lo que rellena el alumno y `resultado` con su escenario, dosis y números). Cada vez que repite el test se guarda una fila nueva, y la herramienta compara sus números con el test anterior.
+- **Acceso:** igual que «Tu estrategia»: el alumno escribe su correo y entra si está activo en `alumnos`. Todo pasa por `historias_abrir` y `historias_guardar`. Si ya hizo «Tu estrategia», se rellenan solos su cuenta, sus seguidores y el foco de sus reels.
+- **Al terminar:** descarga de su plan (`mi-plan-de-historias.md`) y del prompt semanal (`prompt-mi-semana-de-historias.md`), ya rellenado con sus resultados, para usarlo en su Proyecto de Claude.
+- **Prompt semanal:** la plantilla está en `historias/prompt-plan-semanal.md` y va copiada dentro de `historias/index.html`; si se cambia una, hay que cambiar la otra.
